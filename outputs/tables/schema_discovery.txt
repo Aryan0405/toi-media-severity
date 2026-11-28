@@ -1,0 +1,41 @@
+   publish_date  ...                                      headline_text
+0      20010102  ...  Status quo will not be disturbed at Ayodhya; s...
+1      20010102  ...                Fissures in Hurriyat over Pak visit
+2      20010102  ...              America's unwanted heading for India?
+3      20010102  ...                 For bigwigs; it is destination Goa
+4      20010102  ...               Extra buses to clear tourist traffic
+5      20010102  ...        Dilute the power of transfers; says Riberio
+6      20010102  ...                  Focus shifts to teaching of Hindi
+7      20010102  ...               IT will become compulsory in schools
+8      20010102  ...      Move to stop freedom fighters' pension flayed
+9      20010102  ...  Gilani claims he applied for passport 2 years ago
+
+[10 rows x 3 columns]
+
+publish_date                  int64
+headline_category          category
+headline_text        string[python]
+dtype: object
+
+shape=(3650970, 3)
+nulls:
+publish_date         0
+headline_category    0
+headline_text        0
+dtype: int64
+
+date min/max: 20010102 20220331
+top cats:
+headline_category
+india                                  297491
+unknown                                209583
+city.mumbai                            150451
+city.delhi                             137648
+business.india-business                121195
+                                        ...  
+entertainment.malayalam.movies.news      7311
+entertainment.telugu.movies.news         7175
+blogs                                    6793
+top-stories                              6626
+sports.golf                              6621
+Name: count, Length: 80, dtype: int64
