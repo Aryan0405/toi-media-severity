@@ -1,0 +1,33 @@
+shape=(29531, 5)
+date min/max: 2015-01-01 00:00:00 2020-07-01 00:00:00
+n cities: 26
+cities: ['Ahmedabad', 'Aizawl', 'Amaravati', 'Amritsar', 'Bengaluru', 'Bhopal', 'Brajrajnagar', 'Chandigarh', 'Chennai', 'Coimbatore', 'Delhi', 'Ernakulam', 'Gurugram', 'Guwahati', 'Hyderabad', 'Jaipur', 'Jorapokhar', 'Kochi', 'Kolkata', 'Lucknow', 'Mumbai', 'Patna', 'Shillong', 'Talcher', 'Thiruvananthapuram', 'Visakhapatnam']
+Ahmedabad: n=2009 aqi_nonnull=1334 (66.4%)
+Aizawl: n=113 aqi_nonnull=111 (98.2%)
+Amaravati: n=951 aqi_nonnull=841 (88.4%)
+Amritsar: n=1221 aqi_nonnull=1126 (92.2%)
+Bengaluru: n=2009 aqi_nonnull=1910 (95.1%)
+Bhopal: n=289 aqi_nonnull=278 (96.2%)
+Brajrajnagar: n=938 aqi_nonnull=713 (76.0%)
+Chandigarh: n=304 aqi_nonnull=299 (98.4%)
+Chennai: n=2009 aqi_nonnull=1884 (93.8%)
+Coimbatore: n=386 aqi_nonnull=344 (89.1%)
+Delhi: n=2009 aqi_nonnull=1999 (99.5%)
+Ernakulam: n=162 aqi_nonnull=153 (94.4%)
+Gurugram: n=1679 aqi_nonnull=1453 (86.5%)
+Guwahati: n=502 aqi_nonnull=495 (98.6%)
+Hyderabad: n=2006 aqi_nonnull=1880 (93.7%)
+Jaipur: n=1114 aqi_nonnull=1094 (98.2%)
+Jorapokhar: n=1169 aqi_nonnull=771 (66.0%)
+Kochi: n=162 aqi_nonnull=158 (97.5%)
+Kolkata: n=814 aqi_nonnull=754 (92.6%)
+Lucknow: n=2009 aqi_nonnull=1893 (94.2%)
+Mumbai: n=2009 aqi_nonnull=775 (38.6%)
+Patna: n=1858 aqi_nonnull=1459 (78.5%)
+Shillong: n=310 aqi_nonnull=205 (66.1%)
+Talcher: n=925 aqi_nonnull=698 (75.5%)
+Thiruvananthapuram: n=1112 aqi_nonnull=1052 (94.6%)
+Visakhapatnam: n=1462 aqi_nonnull=1171 (80.1%)
+out_of_range_aqi: 543 (1.84%)
+dup_city_date: 0
+Delhi Nov-Jan mean AQI: 376.5; Jul-Aug: 136.0

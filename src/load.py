@@ -92,6 +92,33 @@ def load_aqi():
     # coverage
     cov = df.groupby("City").agg(first=("Date", "min"), last=("Date", "max"), n_days=("AQI", "count")).reset_index()
     cov.to_csv(ROOT / "outputs" / "tables" / "aqi_coverage.csv", index=False)
+    # verification report
+    rp = ROOT / "outputs" / "tables" / "aqi_verification.txt"
+    rp.parent.mkdir(parents=True, exist_ok=True)
+    lines = []
+    lines.append(f"shape={df.shape}")
+    lines.append(f"date min/max: {df['Date'].min()} {df['Date'].max()}")
+    lines.append(f"n cities: {df['City'].nunique()}")
+    lines.append(f"cities: {sorted(df['City'].unique().tolist())}")
+    for c in sorted(df['City'].unique()):
+        sub = df[df['City']==c]
+        nn = sub['AQI'].notna().sum()
+        pct = 100*nn/len(sub) if len(sub) else 0
+        lines.append(f"{c}: n={len(sub)} aqi_nonnull={nn} ({pct:.1f}%)")
+    oor = ((df['AQI']<0)|(df['AQI']>500)).sum()
+    lines.append(f"out_of_range_aqi: {oor} ({100*oor/len(df):.2f}%)")
+    dup = df.duplicated(subset=['City','Date']).sum()
+    lines.append(f"dup_city_date: {dup}")
+    if dup>0:
+        df = df.groupby(['City','Date'], as_index=False).mean(numeric_only=True)
+    delhi = df[df['City']=='Delhi']
+    if len(delhi):
+        novjan = delhi[delhi['Date'].dt.month.isin([11,12,1])]['AQI'].mean()
+        julAug = delhi[delhi['Date'].dt.month.isin([7,8])]['AQI'].mean()
+        lines.append(f"Delhi Nov-Jan mean AQI: {novjan:.1f}; Jul-Aug: {julAug:.1f}")
+        if not (novjan > julAug):
+            lines.append("WARNING: Delhi seasonality inverted - possible parse issue")
+    rp.write_text("\n".join(lines))
     return df
 
 if __name__ == "__main__":
