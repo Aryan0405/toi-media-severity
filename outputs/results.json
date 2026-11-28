@@ -30,5 +30,9 @@
       "peak_year": 2003,
       "first_last_ratio": Infinity
     }
+  },
+  "q2": {
+    "n_cities": 26,
+    "delhi_resolves": true
   }
 }
