@@ -1,0 +1,34 @@
+{
+  "q1": {
+    "air_pollution": {
+      "slope_per_year": 0.20304111312701065,
+      "peak_year": 2019,
+      "first_last_ratio": 4.64951309427419
+    },
+    "water_crisis": {
+      "slope_per_year": 0.006309723447914867,
+      "peak_year": 2016,
+      "first_last_ratio": 0.7968089499942633
+    },
+    "farmer_distress": {
+      "slope_per_year": 0.06372764384230381,
+      "peak_year": 2017,
+      "first_last_ratio": 2.423299946495879
+    },
+    "cricket": {
+      "slope_per_year": 0.24266406495823492,
+      "peak_year": 2008,
+      "first_last_ratio": 4.282453399798951
+    },
+    "bollywood": {
+      "slope_per_year": 0.792369219224866,
+      "peak_year": 2008,
+      "first_last_ratio": 1.1161824041450867
+    },
+    "covid": {
+      "slope_per_year": -0.00041122623389071197,
+      "peak_year": 2003,
+      "first_last_ratio": Infinity
+    }
+  }
+}
