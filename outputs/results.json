@@ -34,5 +34,8 @@
   "q2": {
     "n_cities": 26,
     "delhi_resolves": true
+  },
+  "q3": {
+    "covid_peak_week_share": 100.0
   }
 }
