@@ -1,34 +1,860 @@
 {
   "q1": {
-    "air_pollution": {
-      "slope_per_year": 0.20304111312701065,
-      "peak_year": 2019,
-      "first_last_ratio": 4.64951309427419
+    "regimes": {
+      "stable_window": [
+        2011,
+        2019
+      ],
+      "rule": "year is 'stable' if mean headlines/day >= 60% of the highest yearly mean and (>=90% of days are within 5% of that year's max, or CV <= 0.10)",
+      "by_year": [
+        {
+          "year": 2001,
+          "mean_per_day": 177.3944099378882,
+          "min": 1,
+          "max": 585,
+          "cv": 0.8264620915405406,
+          "near_cap_share": 0.006211180124223602,
+          "stable": false,
+          "regime": "thin/variable archive"
+        },
+        {
+          "year": 2002,
+          "mean_per_day": 316.02465753424656,
+          "min": 66,
+          "max": 597,
+          "cv": 0.235155290813543,
+          "near_cap_share": 0.0027397260273972603,
+          "stable": false,
+          "regime": "thin/variable archive"
+        },
+        {
+          "year": 2003,
+          "mean_per_day": 273.0931506849315,
+          "min": 151,
+          "max": 425,
+          "cv": 0.18997009453944477,
+          "near_cap_share": 0.00821917808219178,
+          "stable": false,
+          "regime": "thin/variable archive"
+        },
+        {
+          "year": 2004,
+          "mean_per_day": 181.5655737704918,
+          "min": 32,
+          "max": 366,
+          "cv": 0.2983717908431551,
+          "near_cap_share": 0.00273224043715847,
+          "stable": false,
+          "regime": "thin/variable archive"
+        },
+        {
+          "year": 2005,
+          "mean_per_day": 133.63561643835615,
+          "min": 48,
+          "max": 236,
+          "cv": 0.2876259141242073,
+          "near_cap_share": 0.0136986301369863,
+          "stable": false,
+          "regime": "thin/variable archive"
+        },
+        {
+          "year": 2006,
+          "mean_per_day": 171.29041095890412,
+          "min": 57,
+          "max": 266,
+          "cv": 0.17557451751466022,
+          "near_cap_share": 0.0027397260273972603,
+          "stable": false,
+          "regime": "thin/variable archive"
+        },
+        {
+          "year": 2007,
+          "mean_per_day": 237.64383561643837,
+          "min": 89,
+          "max": 510,
+          "cv": 0.26038058855666835,
+          "near_cap_share": 0.0027397260273972603,
+          "stable": false,
+          "regime": "thin/variable archive"
+        },
+        {
+          "year": 2008,
+          "mean_per_day": 349.9945355191257,
+          "min": 149,
+          "max": 579,
+          "cv": 0.22129839559088407,
+          "near_cap_share": 0.00546448087431694,
+          "stable": false,
+          "regime": "thin/variable archive"
+        },
+        {
+          "year": 2009,
+          "mean_per_day": 564.5890410958904,
+          "min": 247,
+          "max": 700,
+          "cv": 0.1622139715928711,
+          "near_cap_share": 0.13972602739726028,
+          "stable": false,
+          "regime": "thin/variable archive"
+        },
+        {
+          "year": 2010,
+          "mean_per_day": 447.6684931506849,
+          "min": 190,
+          "max": 694,
+          "cv": 0.2331343768783897,
+          "near_cap_share": 0.024657534246575342,
+          "stable": false,
+          "regime": "thin/variable archive"
+        },
+        {
+          "year": 2011,
+          "mean_per_day": 665.2904109589041,
+          "min": 314,
+          "max": 700,
+          "cv": 0.09007872338700638,
+          "near_cap_share": 0.7205479452054795,
+          "stable": true,
+          "regime": "stable cap"
+        },
+        {
+          "year": 2012,
+          "mean_per_day": 694.1065573770492,
+          "min": 427,
+          "max": 700,
+          "cv": 0.03283770134866793,
+          "near_cap_share": 0.9617486338797814,
+          "stable": true,
+          "regime": "stable cap"
+        },
+        {
+          "year": 2013,
+          "mean_per_day": 695.9123287671233,
+          "min": 448,
+          "max": 700,
+          "cv": 0.023625778920365683,
+          "near_cap_share": 0.9863013698630136,
+          "stable": true,
+          "regime": "stable cap"
+        },
+        {
+          "year": 2014,
+          "mean_per_day": 697.4383561643835,
+          "min": 589,
+          "max": 706,
+          "cv": 0.011151949305866219,
+          "near_cap_share": 0.9945205479452055,
+          "stable": true,
+          "regime": "stable cap"
+        },
+        {
+          "year": 2015,
+          "mean_per_day": 698.3095890410959,
+          "min": 663,
+          "max": 700,
+          "cv": 0.003947559465137781,
+          "near_cap_share": 0.9972602739726028,
+          "stable": true,
+          "regime": "stable cap"
+        },
+        {
+          "year": 2016,
+          "mean_per_day": 699.2076502732241,
+          "min": 498,
+          "max": 700,
+          "cv": 0.01510016644046402,
+          "near_cap_share": 0.9972677595628415,
+          "stable": true,
+          "regime": "stable cap"
+        },
+        {
+          "year": 2017,
+          "mean_per_day": 696.7945205479452,
+          "min": 84,
+          "max": 700,
+          "cv": 0.04860464870895866,
+          "near_cap_share": 0.9945205479452055,
+          "stable": true,
+          "regime": "stable cap"
+        },
+        {
+          "year": 2018,
+          "mean_per_day": 697.3479452054795,
+          "min": 498,
+          "max": 701,
+          "cv": 0.02241937788454404,
+          "near_cap_share": 0.9917808219178083,
+          "stable": true,
+          "regime": "stable cap"
+        },
+        {
+          "year": 2019,
+          "mean_per_day": 499.02465753424656,
+          "min": 495,
+          "max": 500,
+          "cv": 0.0021698432260525754,
+          "near_cap_share": 1.0,
+          "stable": true,
+          "regime": "stable cap"
+        },
+        {
+          "year": 2020,
+          "mean_per_day": 499.0,
+          "min": 492,
+          "max": 500,
+          "cv": 0.0025800064654681724,
+          "near_cap_share": 1.0,
+          "stable": true,
+          "regime": "stable cap"
+        }
+      ],
+      "interpretation": "Headlines per day are low and erratic before the stable window, then sit at a hard cap (about 700/day; about 500/day from 2019). The archive is a fixed-size daily sample, so shares are compositional, and early-year 'trends' mostly reflect how the dataset was assembled."
     },
-    "water_crisis": {
-      "slope_per_year": 0.006309723447914867,
-      "peak_year": 2016,
-      "first_last_ratio": 0.7968089499942633
+    "trend_robustness_tag_variants": {
+      "air_pollution_strict": {
+        "irr_per_year": 1.4295256400736187,
+        "irr_lo95": 1.3110364890653483,
+        "irr_hi95": 1.5587236302513234,
+        "p": 1.2204720437170025e-05,
+        "implied_change_over_window": 17.4395628477626,
+        "years": 9,
+        "converged": true,
+        "note": "Poisson on monthly counts, log(total) offset, month-of-year effects, SE clustered by year (few clusters: approximate)"
+      },
+      "water_broad": {
+        "irr_per_year": 1.0854378808061151,
+        "irr_lo95": 1.027440180507412,
+        "irr_hi95": 1.1467094780223759,
+        "p": 0.008787563766597728,
+        "implied_change_over_window": 1.9268139945580969,
+        "years": 9,
+        "converged": true,
+        "note": "Poisson on monthly counts, log(total) offset, month-of-year effects, SE clustered by year (few clusters: approximate)"
+      },
+      "farmer_broad": {
+        "irr_per_year": 1.0994171007864975,
+        "irr_lo95": 1.0508342599593699,
+        "irr_hi95": 1.1502460545476716,
+        "p": 0.0012948221539554883,
+        "implied_change_over_window": 2.1345184007562525,
+        "years": 9,
+        "converged": true,
+        "note": "Poisson on monthly counts, log(total) offset, month-of-year effects, SE clustered by year (few clusters: approximate)"
+      }
     },
-    "farmer_distress": {
-      "slope_per_year": 0.06372764384230381,
-      "peak_year": 2017,
-      "first_last_ratio": 2.423299946495879
+    "trend_stable_window": {
+      "air_pollution": {
+        "irr_per_year": 1.2628387631359421,
+        "irr_lo95": 1.2180652841747088,
+        "irr_hi95": 1.3092580195808101,
+        "p": 4.042859083064343e-07,
+        "implied_change_over_window": 6.468196924936507,
+        "years": 9,
+        "converged": true,
+        "note": "Poisson on monthly counts, log(total) offset, month-of-year effects, SE clustered by year (few clusters: approximate)"
+      },
+      "water_crisis": {
+        "irr_per_year": 1.0431807709125183,
+        "irr_lo95": 0.9517255222062108,
+        "irr_hi95": 1.1434243333928893,
+        "p": 0.31903875395076287,
+        "implied_change_over_window": 1.4024151168465904,
+        "years": 9,
+        "converged": true,
+        "note": "Poisson on monthly counts, log(total) offset, month-of-year effects, SE clustered by year (few clusters: approximate)"
+      },
+      "farmer_distress": {
+        "irr_per_year": 1.2212581121930923,
+        "irr_lo95": 1.1250001926781044,
+        "irr_hi95": 1.3257521076924736,
+        "p": 0.0005017933228395055,
+        "implied_change_over_window": 4.948341822387312,
+        "years": 9,
+        "converged": true,
+        "note": "Poisson on monthly counts, log(total) offset, month-of-year effects, SE clustered by year (few clusters: approximate)"
+      },
+      "cricket": {
+        "irr_per_year": 1.0497690463592886,
+        "irr_lo95": 0.9582643106994473,
+        "irr_hi95": 1.150011576544803,
+        "p": 0.2543204869258442,
+        "implied_change_over_window": 1.4748576446292112,
+        "years": 9,
+        "converged": true,
+        "note": "Poisson on monthly counts, log(total) offset, month-of-year effects, SE clustered by year (few clusters: approximate)"
+      },
+      "bollywood": {
+        "irr_per_year": 1.0354898268458907,
+        "irr_lo95": 0.9602051763794257,
+        "irr_hi95": 1.11667715179827,
+        "p": 0.31778229778728306,
+        "implied_change_over_window": 1.3218028752897275,
+        "years": 9,
+        "converged": true,
+        "note": "Poisson on monthly counts, log(total) offset, month-of-year effects, SE clustered by year (few clusters: approximate)"
+      }
     },
-    "cricket": {
-      "slope_per_year": 0.24266406495823492,
-      "peak_year": 2008,
-      "first_last_ratio": 4.282453399798951
+    "trend_stable_window_excl_2019": {
+      "air_pollution": {
+        "irr_per_year": 1.267029106998817,
+        "irr_lo95": 1.2087701150756653,
+        "irr_hi95": 1.3280960026727078,
+        "p": 6.766156679383073e-06,
+        "implied_change_over_window": 5.242110160596548,
+        "years": 8,
+        "converged": true,
+        "note": "Poisson on monthly counts, log(total) offset, month-of-year effects, SE clustered by year (few clusters: approximate)"
+      },
+      "water_crisis": {
+        "irr_per_year": 1.0377607248110219,
+        "irr_lo95": 0.9145054452379668,
+        "irr_hi95": 1.1776281131711153,
+        "p": 0.5105259816172025,
+        "implied_change_over_window": 1.2962256533617231,
+        "years": 8,
+        "converged": true,
+        "note": "Poisson on monthly counts, log(total) offset, month-of-year effects, SE clustered by year (few clusters: approximate)"
+      },
+      "farmer_distress": {
+        "irr_per_year": 1.272506646256221,
+        "irr_lo95": 1.1718650358162408,
+        "irr_hi95": 1.3817915163228502,
+        "p": 0.00022797150647946296,
+        "implied_change_over_window": 5.402818959732387,
+        "years": 8,
+        "converged": true,
+        "note": "Poisson on monthly counts, log(total) offset, month-of-year effects, SE clustered by year (few clusters: approximate)"
+      },
+      "cricket": {
+        "irr_per_year": 1.0517029964909363,
+        "irr_lo95": 0.9343225993483917,
+        "irr_hi95": 1.1838300749649084,
+        "p": 0.3473553469840016,
+        "implied_change_over_window": 1.423153611159891,
+        "years": 8,
+        "converged": true,
+        "note": "Poisson on monthly counts, log(total) offset, month-of-year effects, SE clustered by year (few clusters: approximate)"
+      },
+      "bollywood": {
+        "irr_per_year": 1.0554970328193714,
+        "irr_lo95": 0.9611789121465824,
+        "irr_hi95": 1.159070358506365,
+        "p": 0.2146792985065371,
+        "implied_change_over_window": 1.4594832576982055,
+        "years": 8,
+        "converged": true,
+        "note": "Poisson on monthly counts, log(total) offset, month-of-year effects, SE clustered by year (few clusters: approximate)"
+      }
     },
-    "bollywood": {
-      "slope_per_year": 0.792369219224866,
-      "peak_year": 2008,
-      "first_last_ratio": 1.1161824041450867
+    "issues_vs_entertainment": {
+      "2011": 0.05287842560235424,
+      "2012": 0.14636129556850522,
+      "2013": 0.17163073885140695,
+      "2014": 0.08460984887426751,
+      "2015": 0.11531115709056183,
+      "2016": 0.15704985944666372,
+      "2017": 0.16306607610955437,
+      "2018": 0.17133344715724774,
+      "2019": 0.24870466321243523
     },
-    "covid": {
-      "slope_per_year": -0.00041122623389071197,
-      "peak_year": 2003,
-      "first_last_ratio": null
+    "share_per1000_first_last": {
+      "air_pollution": {
+        "first_year": 2011,
+        "first": 0.8030276200320388,
+        "last_year": 2019,
+        "last": 5.616435347856641
+      },
+      "water_crisis": {
+        "first_year": 2011,
+        "first": 1.153065300558825,
+        "last_year": 2019,
+        "last": 2.734100491918482
+      },
+      "farmer_distress": {
+        "first_year": 2011,
+        "first": 0.41180903591386603,
+        "last_year": 2019,
+        "last": 1.3999912157413914
+      },
+      "cricket": {
+        "first_year": 2011,
+        "first": 11.765384156059152,
+        "last_year": 2019,
+        "last": 11.320713281799016
+      },
+      "bollywood": {
+        "first_year": 2011,
+        "first": 33.014730409214636,
+        "last_year": 2019,
+        "last": 27.8845309205903
+      }
+    },
+    "cap_break_2019": {
+      "rows": [
+        {
+          "topic": "air_pollution",
+          "ratio_2019_vs_2018": 1.285577807518567,
+          "lo95": 0.6225116992861717,
+          "hi95": 2.4889863941773416,
+          "rank_of_abs_change_among_yoy": 5,
+          "n_yoy_changes": 8,
+          "other_yoy_ratio_min": 0.7898247654815159,
+          "other_yoy_ratio_max": 1.9076170242817292
+        },
+        {
+          "topic": "water_crisis",
+          "ratio_2019_vs_2018": 1.4319260625699488,
+          "lo95": 0.9522769569722752,
+          "hi95": 2.0591817743635765,
+          "rank_of_abs_change_among_yoy": 5,
+          "n_yoy_changes": 8,
+          "other_yoy_ratio_min": 0.5242724808898868,
+          "other_yoy_ratio_max": 2.266767324541796
+        },
+        {
+          "topic": "farmer_distress",
+          "ratio_2019_vs_2018": 0.8712532130197748,
+          "lo95": 0.6238118574661707,
+          "hi95": 1.198119072641292,
+          "rank_of_abs_change_among_yoy": 6,
+          "n_yoy_changes": 8,
+          "other_yoy_ratio_min": 0.6526497815249974,
+          "other_yoy_ratio_max": 2.347432574688413
+        },
+        {
+          "topic": "cricket",
+          "ratio_2019_vs_2018": 0.8811877042944548,
+          "lo95": 0.5908279729100623,
+          "hi95": 1.235534377953385,
+          "rank_of_abs_change_among_yoy": 6,
+          "n_yoy_changes": 8,
+          "other_yoy_ratio_min": 0.6325042300808985,
+          "other_yoy_ratio_max": 1.6596429625660511
+        },
+        {
+          "topic": "bollywood",
+          "ratio_2019_vs_2018": 0.840538302259556,
+          "lo95": 0.6633441909700748,
+          "hi95": 1.0375889254821227,
+          "rank_of_abs_change_among_yoy": 6,
+          "n_yoy_changes": 8,
+          "other_yoy_ratio_min": 0.6288182498293086,
+          "other_yoy_ratio_max": 2.0399444864269434
+        }
+      ],
+      "note": "rank 1 = the 2018->2019 change is the largest year-on-year move; a large move for every topic would suggest the cap change, not the news, drives it"
+    },
+    "composition_adjusted": {
+      "category_weights": {
+        "2011-top-slideshow": 9.061065236951387e-06,
+        "2013-the-year-sachin-bids-adieu": 1.1779384808036803e-05,
+        "2014-sochi-winter-olympics": 8.608011975103817e-06,
+        "aap-crisis": 1.6309917426512495e-05,
+        "ahmedabad-events": 4.530532618475693e-07,
+        "air-pollution": 4.077479356628124e-06,
+        "also-read": 1.313854459357951e-05,
+        "andhra-pradesh": 1.4950757640969787e-05,
+        "articles": 1.268549133173194e-05,
+        "asian-games-2014": 0.00020024954173662564,
+        "assembly-elections-2011": 0.0005133093456732961,
+        "assembly-elections-2012": 0.0006578333362026707,
+        "assembly-elections-2013": 0.0008404138007272411,
+        "astrology": 0.00011915300786591074,
+        "audi-cars": 1.0420225022494094e-05,
+        "auto": 0.0017392714722328187,
+        "bangalore": 9.967171760646526e-06,
+        "best-products": 0.00012957323288840484,
+        "bihar": 9.061065236951387e-06,
+        "bihar-assembly-polls": 1.313854459357951e-05,
+        "blogs": 0.0023472689496322565,
+        "bmw-cars": 4.530532618475693e-06,
+        "bombay-times": 0.00015449116229002114,
+        "brandwire": 1.1326331546189233e-05,
+        "budget-2015": 0.00026005257230050477,
+        "business": 0.04440375019368027,
+        "centre": 5.980303056387915e-05,
+        "chandigarh": 1.6762970688360064e-05,
+        "chattisgarh": 4.530532618475693e-06,
+        "chevrolet-cars": 5.436639142170832e-06,
+        "childrens-day": 7.70190545140868e-06,
+        "christmas": 5.0288912065080196e-05,
+        "citizen": 0.012945996957294294,
+        "city": 0.5961732403184783,
+        "commonwealth-games-2014": 0.00012051216765145344,
+        "companies": 4.983585880323262e-05,
+        "complete-results-2009": 4.530532618475693e-07,
+        "conversion": 9.514118498798956e-06,
+        "corporate-espionage-in-ministries": 2.1746556568683327e-05,
+        "deep": 4.530532618475693e-06,
+        "delhi": 4.3493113137366654e-05,
+        "delhi-elections-2015": 0.00020931060697357702,
+        "delhis-century": 1.313854459357951e-05,
+        "diwali": 6.705188275344026e-05,
+        "diwali-rituals": 5.436639142170832e-06,
+        "donts": 8.608011975103817e-06,
+        "dos": 5.8896924040184015e-06,
+        "down-memory-lane": 8.154958713256247e-06,
+        "durga-puja": 4.757059249399478e-05,
+        "dussehra": 9.061065236951387e-06,
+        "economic-survey": 2.4464876139768742e-05,
+        "economic-survey-2011": 4.983585880323263e-06,
+        "edit-page": 0.0009070126302188338,
+        "education": 6.34274566586597e-06,
+        "education-fest": 4.983585880323263e-06,
+        "eid-ul-fitr": 9.061065236951387e-06,
+        "elections": 0.003954248869405585,
+        "entertainment": 0.0762049178025467,
+        "everything-you-need-to-know": 4.077479356628124e-06,
+        "fathers-day": 4.530532618475693e-06,
+        "fathers-day-2013": 6.34274566586597e-06,
+        "features": 9.061065236951386e-07,
+        "fight-dengue": 9.061065236951387e-06,
+        "first-look": 5.1195018588775335e-05,
+        "friendship-day": 2.2652663092378467e-06,
+        "friendship-day-2012": 4.983585880323263e-06,
+        "gadgets-news": 0.0004752528716781002,
+        "gadgets-special": 0.00037920558016641553,
+        "gaming": 7.928432082332463e-05,
+        "gandhi-jayanti": 2.537098266346388e-05,
+        "ganesh-chaturthi": 5.436639142170832e-05,
+        "get-healthy-get-fit": 6.34274566586597e-06,
+        "glamour-the-game": 4.077479356628124e-06,
+        "goa": 1.0873278284341664e-05,
+        "good-day-good-news": 1.5856864164664925e-05,
+        "gujarat": 1.4497704379122218e-05,
+        "gujarat-assembly-elections": 0.00022833884397117495,
+        "gujarat-ngo": 5.8896924040184015e-06,
+        "gurgaon-shamed": 3.0354568543787144e-05,
+        "guru-nanak-jayanti": 5.8896924040184015e-06,
+        "haryana": 1.7216023950207634e-05,
+        "hay-festival": 8.608011975103817e-06,
+        "health-case-studies": 3.6244260947805544e-06,
+        "health-news-corner": 1.0420225022494094e-05,
+        "himachal-pradesh": 3.6244260947805544e-06,
+        "himachal-pradesh-assembly-elections": 4.757059249399478e-05,
+        "history": 4.077479356628124e-06,
+        "home": 0.03849321733961688,
+        "honda-cars": 4.077479356628124e-06,
+        "humour": 2.4011822877921176e-05,
+        "hyderabad": 2.2652663092378467e-06,
+        "hyundai-cars": 4.983585880323263e-06,
+        "iit-bengaluru": 5.8896924040184015e-06,
+        "india": 0.06391358280862215,
+        "india-business-news-wire": 3.579120768595797e-05,
+        "india-challenges": 1.1779384808036803e-05,
+        "indian-badminton-league": 4.213395335182395e-05,
+        "indian-challenge": 0.00010057782413016039,
+        "international-womens-day": 1.4950757640969787e-05,
+        "interviews": 0.00023377548311334577,
+        "it-services-news-wire": 3.0354568543787144e-05,
+        "jaipur": 3.6244260947805544e-06,
+        "janmashtami": 4.077479356628124e-06,
+        "janmashtami-2013": 9.967171760646526e-06,
+        "karnatka": 2.582403592531145e-05,
+        "karnatka-ngo": 5.8896924040184015e-06,
+        "kerala": 4.530532618475693e-06,
+        "kolkata": 9.061065236951387e-06,
+        "leisure": 0.0008354302148469179,
+        "life-style": 0.01558775052712747,
+        "life-style-landing": 8.608011975103817e-06,
+        "lifespan-news": 3.6244260947805544e-06,
+        "litfest": 1.7669077212055204e-05,
+        "lohri": 1.2232438069884371e-05,
+        "madhya-pradesh": 1.359159785542708e-05,
+        "madhya-pradesh-ngo": 4.077479356628124e-06,
+        "maharashtra": 6.478661644420242e-05,
+        "maharashtra-ngo": 9.061065236951387e-06,
+        "mahashivratri": 9.967171760646526e-06,
+        "mahavir-jayanti": 4.077479356628124e-06,
+        "mahindra-cars": 3.6244260947805544e-06,
+        "mf-news": 6.977020232452568e-05,
+        "miscellaneous": 7.70190545140868e-06,
+        "mocktale": 0.00014860146988600274,
+        "more-stories": 0.0001227774339606913,
+        "most-searched-products": 2.9901515281939574e-05,
+        "muharram": 7.70190545140868e-06,
+        "mumbai": 3.6244260947805544e-06,
+        "nagpur": 2.2199609830530897e-05,
+        "navaratra-2013": 2.8995408758244435e-05,
+        "nepal-india-earthquake": 3.6244260947805544e-06,
+        "new-year": 6.025608382572672e-05,
+        "news": 0.005120861018663076,
+        "nri": 0.0018326004441734179,
+        "odisha": 1.8575183735750343e-05,
+        "off-the-field": 8.245569365625762e-05,
+        "onam": 2.763624897270173e-05,
+        "others": 0.0010986541599803557,
+        "passport-pangs": 1.7669077212055204e-05,
+        "past-winners": 7.70190545140868e-06,
+        "people": 1.5856864164664925e-05,
+        "photos": 0.00023966517551736417,
+        "players-to-watch": 7.70190545140868e-06,
+        "politics": 0.000597577252376944,
+        "poll-pourri": 4.983585880323263e-06,
+        "popular-shows": 4.077479356628124e-06,
+        "pravasi-bhartiya-news": 1.8575183735750343e-05,
+        "pre-budget": 2.9448462020092005e-05,
+        "pre-budget-2011": 7.248852189561109e-06,
+        "preeti-shenoy": 3.6244260947805544e-06,
+        "pro-kabaddi-league": 3.669731420965311e-05,
+        "profiles": 3.6244260947805544e-06,
+        "pune": 1.8122130473902772e-06,
+        "punjab": 8.154958713256247e-06,
+        "questions-and-answers": 2.2652663092378467e-05,
+        "quickstir": 0.0001196060611277583,
+        "quote-of-the-day": 6.34274566586597e-06,
+        "rail-budget": 0.0001032961437012458,
+        "rail-budget-2011": 1.9481290259445482e-05,
+        "rajasthan": 1.5856864164664925e-05,
+        "raksha-bandhan": 6.34274566586597e-06,
+        "raksha-bandhan-2013": 1.9481290259445482e-05,
+        "ranji-trophy": 2.582403592531145e-05,
+        "red-hot": 7.248852189561109e-06,
+        "regional": 0.0001345568187687281,
+        "removed": 0.001522258959807833,
+        "republic-day": 3.443204790041527e-05,
+        "schedule": 4.530532618475693e-07,
+        "speak-out": 0.0003012804191286336,
+        "speaking-tree": 7.747210777593436e-05,
+        "specials": 6.569272296789755e-05,
+        "spirituality": 0.0007357584972404526,
+        "sports": 0.04117937012911112,
+        "spotlight": 8.608011975103817e-06,
+        "stories": 4.530532618475693e-06,
+        "swine-flu-outbreak-in-india": 2.4011822877921176e-05,
+        "tamil-nadu": 1.2232438069884371e-05,
+        "teachers-day": 1.6762970688360064e-05,
+        "tech": 0.01136257580713704,
+        "tech-news-news-wire": 4.530532618475693e-06,
+        "telangana": 1.0873278284341664e-05,
+        "television-highlights": 0.00030852927131819473,
+        "the-himalayan-blunder": 6.34274566586597e-06,
+        "thirupuram": 5.436639142170832e-06,
+        "timeline": 5.8896924040184015e-06,
+        "times-fact-check": 1.359159785542708e-06,
+        "times-litfest-bengaluru-complete-coverage": 1.2232438069884371e-05,
+        "times-news-radio": 1.9028236997597913e-05,
+        "times-quality-of-life-survey-": 2.582403592531145e-05,
+        "times-view": 0.00030626400500895684,
+        "toi-homepage-slug": 2.2652663092378467e-06,
+        "toi-social-impact-awards-2013": 2.4011822877921176e-05,
+        "toi-social-impact-awards-2015": 5.8896924040184015e-06,
+        "top-headlines": 0.0020400988380996046,
+        "top-news-of-2011": 1.5856864164664925e-05,
+        "top-news-of-2012": 8.608011975103817e-06,
+        "top-stories": 0.0010007946554212806,
+        "travel": 2.718319571085416e-06,
+        "trend-tracking": 1.540381090281736e-05,
+        "trivia": 4.0774793566281236e-05,
+        "tv": 0.015141493064207614,
+        "uber-cab-rape-case": 4.530532618475693e-06,
+        "union-budget": 0.00011824690134221559,
+        "union-budget-2011": 5.7537764254641304e-05,
+        "unknown": 0.0347990210425118,
+        "unsw": 4.530532618475693e-06,
+        "user-generated": 5.436639142170832e-06,
+        "uttar-pradesh": 0.00011190415567634962,
+        "uttar-pradesh-ngo": 6.34274566586597e-06,
+        "uttarakhand": 1.6309917426512495e-05,
+        "valentines-day": 3.8056473995195825e-05,
+        "vday-articles": 4.077479356628124e-06,
+        "venture-capital": 9.061065236951387e-06,
+        "videos": 0.00010601446327233123,
+        "viral-news": 1.8575183735750343e-05,
+        "vote-maadi": 1.268549133173194e-05,
+        "war-on-iraq": 4.530532618475693e-07,
+        "web-series": 1.8122130473902772e-06,
+        "west-bengal": 2.763624897270173e-05,
+        "west-bengal-ngo": 4.077479356628124e-06,
+        "world": 0.01647482881382501,
+        "world-aids-day": 6.79579892771354e-06,
+        "world-cancer-day": 4.077479356628124e-06,
+        "world-environment-day": 1.404465111727465e-05,
+        "world-heart-day": 8.608011975103817e-06,
+        "world-no-tobacco-day": 6.34274566586597e-06,
+        "year-ender-2015": 2.0840450044988188e-05,
+        "years-headline-makers": 5.436639142170832e-06,
+        "years-young-achievers": 4.077479356628124e-06
+      },
+      "by_topic": {
+        "air_pollution": {
+          "raw_first_last": [
+            0.8030276200320388,
+            5.616435347856641
+          ],
+          "adjusted_first_last": [
+            0.9206949003670468,
+            5.042328491996042
+          ],
+          "raw_slope_per_year": 0.5820057982851343,
+          "adjusted_slope_per_year": 0.5596574345314681
+        },
+        "water_crisis": {
+          "raw_first_last": [
+            1.153065300558825,
+            2.734100491918482
+          ],
+          "adjusted_first_last": [
+            1.3113064032408068,
+            2.5184908322056523
+          ],
+          "raw_slope_per_year": 0.097332042799864,
+          "adjusted_slope_per_year": 0.05863522839855332
+        },
+        "farmer_distress": {
+          "raw_first_last": [
+            0.41180903591386603,
+            1.3999912157413914
+          ],
+          "adjusted_first_last": [
+            0.4190538089375411,
+            1.2558763807160072
+          ],
+          "raw_slope_per_year": 0.17847558826852036,
+          "adjusted_slope_per_year": 0.16582045222592143
+        },
+        "cricket": {
+          "raw_first_last": [
+            11.765384156059152,
+            11.320713281799016
+          ],
+          "adjusted_first_last": [
+            9.26936841062446,
+            25.062218146947146
+          ],
+          "raw_slope_per_year": 0.44919733396067363,
+          "adjusted_slope_per_year": 1.4749705684082548
+        },
+        "bollywood": {
+          "raw_first_last": [
+            33.014730409214636,
+            27.8845309205903
+          ],
+          "adjusted_first_last": [
+            39.17159506682478,
+            34.1327717468415
+          ],
+          "raw_slope_per_year": 0.9239390252604087,
+          "adjusted_slope_per_year": 0.27939787549748174
+        }
+      },
+      "note": "adjusted = category-specific topic shares re-weighted to fixed average category weights over the window"
+    },
+    "burstiness": {
+      "mean_top2_month_share": {
+        "air_pollution": 0.35475825746991474,
+        "bollywood": 0.21674264180558453,
+        "cricket": 0.2807767212756391,
+        "farmer_distress": 0.2788555312984269,
+        "water_crisis": 0.31462051961092957
+      },
+      "mean_cv": {
+        "air_pollution": 0.6471153687731153,
+        "bollywood": 0.19593449561100873,
+        "cricket": 0.43451084371463256,
+        "farmer_distress": 0.4406499783425417,
+        "water_crisis": 0.5342992778269311
+      },
+      "note": "an even spread of 12 months gives a top-2 share of about 0.17; higher means coverage arrives in bursts"
+    },
+    "peak_months": [
+      {
+        "topic": "air_pollution",
+        "month": "2019-11",
+        "share_per1000": 24.37232905982906,
+        "count": 365
+      },
+      {
+        "topic": "air_pollution",
+        "month": "2018-11",
+        "share_per1000": 12.501789378250704,
+        "count": 262
+      },
+      {
+        "topic": "air_pollution",
+        "month": "2017-11",
+        "share_per1000": 12.111964140956559,
+        "count": 254
+      },
+      {
+        "topic": "air_pollution",
+        "month": "2019-10",
+        "share_per1000": 11.25703564727955,
+        "count": 174
+      },
+      {
+        "topic": "air_pollution",
+        "month": "2016-11",
+        "share_per1000": 9.62088016765098,
+        "count": 202
+      },
+      {
+        "topic": "water_crisis",
+        "month": "2016-04",
+        "share_per1000": 11.909866133104664,
+        "count": 250
+      },
+      {
+        "topic": "water_crisis",
+        "month": "2016-05",
+        "share_per1000": 6.820905152548622,
+        "count": 148
+      },
+      {
+        "topic": "water_crisis",
+        "month": "2019-05",
+        "share_per1000": 6.334432163402495,
+        "count": 98
+      },
+      {
+        "topic": "water_crisis",
+        "month": "2019-06",
+        "share_per1000": 5.672339005672339,
+        "count": 85
+      },
+      {
+        "topic": "water_crisis",
+        "month": "2012-08",
+        "share_per1000": 5.206396429899591,
+        "count": 112
+      },
+      {
+        "topic": "farmer_distress",
+        "month": "2017-06",
+        "share_per1000": 5.004527906200848,
+        "count": 105
+      },
+      {
+        "topic": "farmer_distress",
+        "month": "2018-12",
+        "share_per1000": 3.2783857413307476,
+        "count": 71
+      },
+      {
+        "topic": "farmer_distress",
+        "month": "2015-04",
+        "share_per1000": 2.909888851786481,
+        "count": 61
+      },
+      {
+        "topic": "farmer_distress",
+        "month": "2017-07",
+        "share_per1000": 2.8165112198725644,
+        "count": 61
+      },
+      {
+        "topic": "farmer_distress",
+        "month": "2017-12",
+        "share_per1000": 2.3576183431952664,
+        "count": 51
+      }
+    ],
+    "seasonal_strength": {
+      "air_pollution": 0.7369734378817172,
+      "water_crisis": 0.32291864098991574,
+      "farmer_distress": 0.11822551160359895,
+      "cricket": 0.17554103188187276,
+      "bollywood": 0.5736106336332795
     }
   },
   "q2": {

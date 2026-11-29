@@ -3,7 +3,7 @@
 """
 import argparse, time, logging
 import pandas as pd
-from src import load, tagging, aggregate, aggregate_city, q1_trends, q2_city, q3_covid
+from src import load, tagging, aggregate, aggregate_city, q1_trends, q2_city, q3_covid, export_app_data
 from src.config import ROOT
 
 
@@ -23,7 +23,7 @@ def step(name, fn):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--sample", type=float, default=None)
-    ap.add_argument("--from-step", default="load", choices=["load", "tag", "aggregate", "city", "q1", "q2", "q3"])
+    ap.add_argument("--from-step", default="load", choices=["load", "tag", "aggregate", "city", "q1", "q2", "q3", "export"])
     args = ap.parse_args()
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
     pdir, odir = out_dirs(args.sample)
@@ -31,7 +31,7 @@ def main():
     pdir.mkdir(parents=True, exist_ok=True)
     (odir / "figures").mkdir(parents=True, exist_ok=True)
     (odir / "tables").mkdir(parents=True, exist_ok=True)
-    order = ["load", "tag", "aggregate", "city", "q1", "q2", "q3"]
+    order = ["load", "tag", "aggregate", "city", "q1", "q2", "q3", "export"]
     go = lambda s: order.index(s) >= order.index(args.from_step)
     t0 = time.time()
 
@@ -57,6 +57,8 @@ def main():
         step("q2", lambda: q2_city.main(proc_dir=pdir, out_dir=odir))
     if go("q3"):
         step("q3", lambda: q3_covid.main(proc_dir=pdir, out_dir=odir))
+    if go("export") and not sampled:
+        step("export_app_data", lambda: export_app_data.run())
     print(f"TOTAL {time.time() - t0:.1f}s")
 
 

@@ -1,0 +1,27 @@
+aqi_city,candidate_slugs,resolved_slugs,has_city_supplement,note,n_aqi_days,aqi_first,aqi_last,has_aqi
+Ahmedabad,ahmedabad,ahmedabad,True,,1334,2015-01-29,2020-07-01,True
+Aizawl,aizawl,,False,,111,2020-03-12,2020-07-01,True
+Amaravati,amaravati,amaravati,True,,841,2017-11-25,2020-07-01,True
+Amritsar,amritsar,amritsar,True,,1126,2017-02-28,2020-07-01,True
+Bengaluru,"bengaluru,bangalore",bengaluru,True,,1910,2015-03-21,2020-07-01,True
+Bhopal,bhopal,bhopal,True,,278,2019-09-18,2020-07-01,True
+Brajrajnagar,,,False,,713,2017-12-08,2020-06-12,True
+Chandigarh,chandigarh,chandigarh,True,,299,2019-09-03,2020-07-01,True
+Chennai,"chennai,madras",chennai,True,,1884,2015-03-24,2020-07-01,True
+Coimbatore,coimbatore,coimbatore,True,,344,2019-06-13,2020-06-30,True
+Delhi,delhi,delhi,True,,1999,2015-01-01,2020-07-01,True
+Ernakulam,"kochi,cochin",,False,supplement slug already assigned to Kochi,153,2020-01-25,2020-07-01,True
+Gurugram,"gurgaon,gurugram",gurgaon,True,,1453,2016-01-23,2020-07-01,True
+Guwahati,guwahati,guwahati,True,,495,2019-02-17,2020-07-01,True
+Hyderabad,hyderabad,hyderabad,True,,1880,2015-03-31,2020-07-01,True
+Jaipur,jaipur,jaipur,True,,1094,2017-06-20,2020-07-01,True
+Jorapokhar,,,False,,771,2017-04-21,2020-07-01,True
+Kochi,"kochi,cochin",kochi,True,,158,2020-01-23,2020-07-01,True
+Kolkata,"kolkata,calcutta",kolkata,True,,754,2018-04-11,2020-07-01,True
+Lucknow,lucknow,lucknow,True,,1893,2015-03-21,2020-07-01,True
+Mumbai,"mumbai,bombay",mumbai,True,,775,2018-05-07,2020-07-01,True
+Patna,patna,patna,True,,1459,2015-10-03,2020-07-01,True
+Shillong,,,False,,205,2019-08-28,2020-07-01,True
+Talcher,,,False,,698,2018-02-08,2020-07-01,True
+Thiruvananthapuram,"thiruvananthapuram,trivandrum",thiruvananthapuram,True,,1052,2017-06-23,2020-07-01,True
+Visakhapatnam,"visakhapatnam,vizag",visakhapatnam,True,,1171,2016-07-07,2020-07-01,True
