@@ -24,6 +24,11 @@ def test_pipeline(tmp_path):
 
     res = _strict_json(out / "results.json")
     assert "Delhi" in res["q2"]["mapping"]["cities_with_supplement"]
+    assert res["q2"]["aqi_quality"]["suspect_cities"] == ["Ahmedabad"]
+    flags = {f["aqi_city"]: f["flag"] for f in res["q2"]["neglect_flags"]}
+    assert flags["Ahmedabad"].startswith("excluded")
+    assert "Ahmedabad" not in res["q2"]["delhi_vs_peers_A"]["peers"]
+    assert "leave_one_city_out" in res["q2"]["delhi_excess_A"]
     ex = res["q2"]["delhi_excess_A"]
     assert 2.0 < ex["ratio_actual_over_predicted"] < 5.0           # planted ~3.3
     assert 0.6 < ex["aqi_elasticity"] < 1.4                        # planted 1.0
@@ -33,6 +38,9 @@ def test_pipeline(tmp_path):
 
     disp = {(d["baseline"], d["topic"]): d for d in res["q3"]["displacement"]}
     assert disp[("2019", "cricket")]["verdict"].startswith("displaced")
+    assert "share_ratio" in disp[("2017_2019", "cricket")]
+    assert res["q3"]["volume_stability"]["by_year"]
+    assert "negligible" in disp[("2019", "n_total")]["verdict"] or "no detectable" in disp[("2019", "n_total")]["verdict"]
     assert disp[("2019", "n_total")]["ratio_per_day"] > 0.9
     ev = res["q3"]["pollution_expected_vs_actual"]["results"]
     assert ev["Delhi"]["ratio_actual_over_expected"] < 0.9         # planted ~0.5

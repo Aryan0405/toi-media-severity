@@ -52,13 +52,29 @@ def _boot_ratio(a, b, rng, n_boot=2000):
     return float(pt), float(np.percentile(r, 2.5)), float(np.percentile(r, 97.5))
 
 
-def _verdict(lo, hi):
-    if not (np.isfinite(lo) and np.isfinite(hi)):
+def _boot_share_ratio(a_top, a_tot, b_top, b_tot, rng, n_boot=2000):
+    """Ratio of (topic share in window A) / (topic share in window B), resampling days within each window."""
+    a_top, a_tot, b_top, b_tot = (np.asarray(x, float) for x in (a_top, a_tot, b_top, b_tot))
+    ia = rng.integers(0, len(a_top), (n_boot, len(a_top)))
+    ib = rng.integers(0, len(b_top), (n_boot, len(b_top)))
+    sa = a_top[ia].sum(1) / a_tot[ia].sum(1)
+    sb = b_top[ib].sum(1) / b_tot[ib].sum(1)
+    ok = sb > 0
+    pt = (a_top.sum() / a_tot.sum()) / (b_top.sum() / b_tot.sum()) if b_top.sum() > 0 else np.nan
+    if ok.sum() < 100:
+        return float(pt), np.nan, np.nan
+    r = sa[ok] / sb[ok]
+    return float(pt), float(np.percentile(r, 2.5)), float(np.percentile(r, 97.5))
+
+
+def _verdict(pt, lo, hi, min_effect=0.10):
+    """A change is called only if the CI excludes 1 AND the point estimate moves at least `min_effect` (10%)."""
+    if not (np.isfinite(lo) and np.isfinite(hi) and np.isfinite(pt)):
         return "undetermined"
     if hi < 1:
-        return "displaced (fewer headlines/day)"
+        return "displaced (fewer)" if pt <= 1 - min_effect else "detectable but negligible decrease (<10%)"
     if lo > 1:
-        return "gained (more headlines/day)"
+        return "gained (more)" if pt >= 1 + min_effect else "detectable but negligible increase (<10%)"
     return "no detectable change"
 
 
@@ -87,15 +103,20 @@ def main(proc_dir=None, out_dir=None, aqi_path=None):
     for bname, base in bases.items():
         for tp in TOPICS + ["n_total"]:
             pt, lo, hi = _boot_ratio(post[tp], base[tp], rng)
-            sh_post = 1000 * post[tp].sum() / post["n_total"].sum()
-            sh_base = 1000 * base[tp].sum() / base["n_total"].sum()
-            nc_post = 1000 * post[tp].sum() / post["n_noncovid"].sum() if tp != "n_total" else np.nan
-            rows.append({"baseline": bname, "topic": tp, "per_day_post": float(post[tp].mean()), "per_day_base": float(base[tp].mean()),
-                         "ratio_per_day": pt, "ratio_lo95": lo, "ratio_hi95": hi, "verdict": _verdict(lo, hi),
-                         "share_per1000_post": float(sh_post), "share_per1000_base": float(sh_base),
-                         "share_of_noncovid_per1000_post": float(nc_post) if np.isfinite(nc_post) else None})
+            row = {"baseline": bname, "topic": tp, "per_day_post": float(post[tp].mean()), "per_day_base": float(base[tp].mean()),
+                   "ratio_per_day": pt, "ratio_lo95": lo, "ratio_hi95": hi, "verdict": _verdict(pt, lo, hi)}
+            if tp != "n_total":
+                spt, slo, shi = _boot_share_ratio(post[tp], post["n_total"], base[tp], base["n_total"], rng)
+                row.update({"share_per1000_post": float(1000 * post[tp].sum() / post["n_total"].sum()),
+                            "share_per1000_base": float(1000 * base[tp].sum() / base["n_total"].sum()),
+                            "share_ratio": spt, "share_ratio_lo95": slo, "share_ratio_hi95": shi,
+                            "share_verdict": _verdict(spt, slo, shi),
+                            "share_of_noncovid_per1000_post": float(1000 * post[tp].sum() / post["n_noncovid"].sum())})
+            rows.append(row)
     disp = pd.DataFrame(rows)
     disp.to_csv(tabd / "q3_displacement.csv", index=False)
+    res["displacement_note"] = ("Use ratio_per_day against the 2019 baseline (total daily volume was unchanged). Against 2017_2019 "
+                                "total volume differs (see volume_stability), so read share_ratio instead.")
     res["displacement"] = disp.to_dict("records")
     res["covid"] = {"share_per1000_mean_mar_jun": float(1000 * post["covid"].sum() / post["n_total"].sum()),
                     "covid_headlines": float(post["covid"].sum()), "total_headlines_post": float(post["n_total"].sum())}
@@ -106,6 +127,27 @@ def main(proc_dir=None, out_dir=None, aqi_path=None):
     pk = w.loc[w["covid_share"].idxmax()]
     res["covid"]["peak_week_start"] = str(pk["week"].date())
     res["covid"]["peak_week_share_per1000"] = float(pk["covid_share"])
+
+    # ---------- volume stability (is the dataset a fixed-size daily feed?) ----------
+    dd_ = d[d["n_total"] > 0].copy()
+    dd_["year"] = dd_["date"].dt.year
+    vs = dd_.groupby("year")["n_total"].agg(mean_per_day="mean", sd="std", min="min", max="max").reset_index()
+    vs["cv"] = vs["sd"] / vs["mean_per_day"]
+    mj = dd_[dd_["date"].dt.month.isin([3, 4, 5, 6])].groupby("year")["n_total"].mean().rename("mar_jun_mean_per_day")
+    vs = vs.merge(mj.reset_index(), on="year", how="left")
+    vs.to_csv(tabd / "q3_volume_stability.csv", index=False)
+    res["volume_stability"] = {
+        "by_year": vs.to_dict("records"),
+        "interpretation": ("If daily headline volume barely varies within a year (low CV), the archive behaves like a roughly fixed-size daily "
+                           "feed, so one topic gaining share must mechanically reduce others. Read displacement as relative "
+                           "reallocation within a near-constant volume, not necessarily as editorial space being freed or taken.")}
+    b19 = bases["2019"]
+    gain = float(post["covid"].mean() - b19["covid"].mean())
+    loss = {t: float(post[t].mean() - b19[t].mean()) for t in TOPICS}
+    res["space_accounting_vs_2019"] = {
+        "covid_headlines_per_day_gain": gain, "tracked_topic_change_per_day": loss,
+        "tracked_topics_total_change_per_day": float(sum(loss.values())),
+        "note": "tracked topics are only five; tags can overlap, so the sum is approximate. The rest of the change came from untracked news."}
 
     # ---------- z-scores vs 2015-2019 same month ----------
     m = pd.read_parquet(proc / "agg_monthly.parquet")
@@ -124,6 +166,7 @@ def main(proc_dir=None, out_dir=None, aqi_path=None):
     z = pd.DataFrame(zrows)
     z.to_csv(tabd / "q3_zscores.csv", index=False)
     res["zscores"] = z.to_dict("records")
+    res["zscores_note"] = "z uses only 5 historical values per month; treat |z| as a rough flag, especially when the historical SD is tiny"
 
     # ---------- top-category headline rate (no CI; monthly data) ----------
     mt = pd.read_parquet(proc / "agg_monthly_topcat.parquet")

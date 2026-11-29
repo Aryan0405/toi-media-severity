@@ -127,6 +127,16 @@ def main(proc_dir=None, out_dir=None, aqi_path=None, n_boot=500):
     res = {}
 
     aqi = P.read_aqi(aqi_path)
+    qual = P.aqi_quality(aqi)
+    qual.to_csv(tabd / "q2_aqi_quality.csv", index=False)
+    susp = set(qual.loc[qual["suspect"], "aqi_city"])
+    res["aqi_quality"] = {
+        "rule": f"AQI capped at {P.AQI_CAP} (CPCB scale maximum); a city is excluded from the primary analysis if more than "
+                f"{int(P.SUSPECT_SHARE_OVER_CAP * 100)}% of its valid days exceed {P.AQI_CAP} before capping",
+        "suspect_cities": sorted(susp),
+        "table": qual.round(3).to_dict("records")}
+    if susp:
+        print("AQI data-quality exclusions:", sorted(susp))
     dc = pd.read_parquet(proc / "agg_daily_city.parquet")
     dc["date"] = pd.to_datetime(dc["date"])
     md = pd.read_parquet(proc / "agg_city_mentions_daily.parquet")
@@ -167,15 +177,23 @@ def main(proc_dir=None, out_dir=None, aqi_path=None, n_boot=500):
     cy[~cy["included"]].to_csv(tabd / "q2_excluded_city_years.csv", index=False)
     cyi = cy[cy["included"]].copy()
     cyi["shareA"] = np.where(cyi["A_tot"] > 0, 1000 * cyi["A_pol"] / cyi["A_tot"].where(cyi["A_tot"] > 0), np.nan)
+    cyi["suspect_aqi"] = cyi["aqi_city"].isin(susp)
     cyi.to_csv(tabd / "q2_city_year_panel.csv", index=False)
+    cyi_all = cyi.copy()
+    cyi = cyi[~cyi["suspect_aqi"]].copy()          # primary analysis excludes cities with implausible AQI
 
-    ct = (cyi.groupby("aqi_city")
-          .agg(n_city_years=("year", "size"), mean_aqi=("mean_aqi", "mean"), poor_share=("poor_share", "mean"),
-               A_tot=("A_tot", "sum"), A_pol=("A_pol", "sum"), B_men=("B_men", "sum"), B_pol=("B_pol", "sum"))
-          .reset_index())
-    ct["has_supp"] = ct["aqi_city"].isin(has_supp)
-    ct["shareA_per1000"] = np.where(ct["A_tot"] > 0, 1000 * ct["A_pol"] / ct["A_tot"].where(ct["A_tot"] > 0), np.nan)
-    ct["rateB_per1000"] = np.where(ct["B_men"] > 0, 1000 * ct["B_pol"] / ct["B_men"].where(ct["B_men"] > 0), np.nan)
+    def _city_table(df):
+        t = (df.groupby("aqi_city")
+             .agg(n_city_years=("year", "size"), mean_aqi=("mean_aqi", "mean"), poor_share=("poor_share", "mean"),
+                  A_tot=("A_tot", "sum"), A_pol=("A_pol", "sum"), B_men=("B_men", "sum"), B_pol=("B_pol", "sum"))
+             .reset_index())
+        t["has_supp"] = t["aqi_city"].isin(has_supp)
+        t["shareA_per1000"] = np.where(t["A_tot"] > 0, 1000 * t["A_pol"] / t["A_tot"].where(t["A_tot"] > 0), np.nan)
+        t["rateB_per1000"] = np.where(t["B_men"] > 0, 1000 * t["B_pol"] / t["B_men"].where(t["B_men"] > 0), np.nan)
+        return t
+
+    ct_all = _city_table(cyi_all)
+    ct = _city_table(cyi)
     if DELHI not in set(ct["aqi_city"]):
         raise RuntimeError("Delhi has no included city-years (need >=150 valid AQI days in a year)")
     res["n_cities_included"] = int(len(ct))
@@ -191,6 +209,11 @@ def main(proc_dir=None, out_dir=None, aqi_path=None, n_boot=500):
         "A_vs_poor_share": _corr(A, "poor_share", "shareA_per1000"),
         "note": "n is the number of cities (small); treat as fragile",
     }
+    A_s = ct_all[ct_all["has_supp"] & (ct_all["A_tot"] > 0)]
+    B_s = ct_all[ct_all["B_men"] > 0]
+    res["cross_city_sensitivity_incl_suspect"] = {
+        "suspect_cities_included": sorted(susp),
+        "A_all": _corr(A_s, "mean_aqi", "shareA_per1000"), "B_all": _corr(B_s, "mean_aqi", "rateB_per1000")}
 
     # ---------- Poisson count models (non-Delhi fit -> predict everyone) ----------
     grid = np.linspace(max(float(ct["mean_aqi"].min()) * 0.9, 1), float(ct["mean_aqi"].max()) * 1.05, 60)
@@ -212,33 +235,65 @@ def main(proc_dir=None, out_dir=None, aqi_path=None, n_boot=500):
             "ratio_ci95_bootstrap": [float(np.percentile(ratios, 2.5)), float(np.percentile(ratios, 97.5))] if len(ratios) > 20 else None,
             "bootstrap_failed": int(fails), "bootstrap_ok": int(len(ratios)),
         }
+    for tag, pol, tot in [("A", "A_pol", "A_tot"), ("B", "B_pol", "B_men")]:
+        dl = cyi[(cyi["aqi_city"] == DELHI) & (cyi[tot] > 0)]
+        loo = {}
+        for c in sorted(cyi.loc[(cyi[tot] > 0) & (cyi["aqi_city"] != DELHI), "aqi_city"].unique()):
+            try:
+                rr = _city_model(cyi[cyi["aqi_city"] != c], pol, tot, exclude=DELHI)
+                pr = _predict(rr, dl, tot).sum()
+                if pr > 0:
+                    loo[c] = float(dl[pol].sum() / pr)
+            except Exception:
+                pass
+        if loo:
+            res[f"delhi_excess_{tag}"]["leave_one_city_out"] = {
+                "min": min(loo.values()), "max": max(loo.values()),
+                "most_influential_city": max(loo, key=lambda k: abs(np.log(loo[k]) - np.log(res[f'delhi_excess_{tag}']['ratio_actual_over_predicted'] or 1))),
+                "by_city": loo}
     res["delhi_vs_peers_A"] = _peer_ratio(ct, "shareA_per1000", rng, True, 2000)
     res["delhi_vs_peers_B"] = _peer_ratio(ct, "rateB_per1000", rng, False, 2000)
+    res["delhi_vs_peers_A_excl_gurugram"] = _peer_ratio(ct[ct["aqi_city"] != "Gurugram"], "shareA_per1000", rng, True, 2000)
+    g_, d_ = ct[ct["aqi_city"] == "Gurugram"], ct[ct["aqi_city"] == DELHI]
+    if len(g_) and len(d_):
+        res["delhi_vs_gurugram_A"] = {"delhi_per1000": float(d_["shareA_per1000"].iloc[0]),
+                                      "gurugram_per1000": float(g_["shareA_per1000"].iloc[0]),
+                                      "note": "Gurugram is in the Delhi NCR; similar coverage suggests a regional rather than a Delhi-only effect"}
 
     # ---------- per-city expected vs actual, neglect flag ----------
+    ctf = ct_all.copy()
+    ctf["suspect_aqi"] = ctf["aqi_city"].isin(susp)
     for tag, pol, tot in [("A", "A_pol", "A_tot"), ("B", "B_pol", "B_men")]:
-        d = cyi[cyi[tot] > 0].copy()
+        d = cyi_all[cyi_all[tot] > 0].copy()
         d["pred"] = _predict(models[tag]["fit"], d, tot)
         g = d.groupby("aqi_city").agg(act=(pol, "sum"), pred=("pred", "sum")).reset_index()
         g[f"ratio{tag}"] = np.where(g["pred"] > 0, g["act"] / g["pred"].where(g["pred"] > 0), np.nan)
-        ct = ct.merge(g[["aqi_city", f"ratio{tag}"]], on="aqi_city", how="left")
-    med_aqi = float(ct["mean_aqi"].median())
+        ctf = ctf.merge(g[["aqi_city", f"ratio{tag}"]], on="aqi_city", how="left")
+    hi_cut = float(ct["mean_aqi"].quantile(2 / 3))      # 'high AQI' = top third of non-excluded cities
 
     def flag(r):
+        if r["suspect_aqi"]:
+            return "excluded (AQI data quality)"
         if r["aqi_city"] == DELHI:
             return "reference (see delhi_excess)"
         if r["n_city_years"] < 3:
             return "unclear (fewer than 3 city-years)"
-        hi = r["mean_aqi"] >= med_aqi
+        hi = r["mean_aqi"] >= hi_cut
         if r["has_supp"]:
-            if pd.notna(r["ratioA"]) and pd.notna(r["ratioB"]) and r["ratioA"] < GAP_RATIO and r["ratioB"] < GAP_RATIO and hi:
+            ok = pd.notna(r["ratioA"]) and pd.notna(r["ratioB"])
+            if ok and r["ratioA"] < GAP_RATIO and r["ratioB"] < GAP_RATIO and hi:
                 return "coverage gap (below expected on both measures, high AQI)"
+            if ok and r["ratioA"] > 1 / GAP_RATIO and r["ratioB"] > 1 / GAP_RATIO:
+                return "coverage surplus (above expected on both measures)"
             return "not flagged"
+        if r["B_men"] < 10:
+            return "near-silence: fewer than 10 TOI headlines mention it (high AQI)" if hi else "not flagged (no city desk, few mentions)"
         if pd.notna(r["ratioB"]) and r["ratioB"] < GAP_RATIO and hi:
             return "unclear (no TOI city desk; low on mention measure only)"
         return "not flagged (no city desk)"
 
-    ct["flag"] = ct.apply(flag, axis=1)
+    ctf["flag"] = ctf.apply(flag, axis=1)
+    res["high_aqi_cutoff"] = hi_cut
 
     # ---------- daily panel ----------
     mf = P.build_model_frame(proc, aqi_path)
@@ -302,9 +357,10 @@ def main(proc_dir=None, out_dir=None, aqi_path=None, n_boot=500):
             rows.append({"aqi_city": city, "n_days": len(g), "events": ev, "skipped": f"fit failed: {e}"})
     irr = pd.DataFrame(rows)
     irr.to_csv(tabd / "q2_city_irr.csv", index=False)
-    ct = ct.merge(irr[["aqi_city", "irr_per_100"]] if "irr_per_100" in irr else irr[["aqi_city"]], on="aqi_city", how="left")
-    ct.to_csv(tabd / "q2_neglected_cities.csv", index=False)
-    res["neglect_flags"] = ct[["aqi_city", "mean_aqi", "ratioA", "ratioB", "n_city_years", "flag"]].to_dict("records")
+    keep_cols = ["aqi_city", "irr_per_100", "elasticity"]
+    ctf = ctf.merge(irr[[c for c in keep_cols if c in irr.columns]], on="aqi_city", how="left")
+    ctf.to_csv(tabd / "q2_neglected_cities.csv", index=False)
+    res["neglect_flags"] = ctf[["aqi_city", "mean_aqi", "ratioA", "ratioB", "n_city_years", "B_men", "flag"]].to_dict("records")
 
     # Delhi lag response
     lagc = [f"lag{L}" for L in range(8)]
@@ -372,7 +428,10 @@ def main(proc_dir=None, out_dir=None, aqi_path=None, n_boot=500):
     ax.set_title(f"Pollution coverage vs mean AQI (city supplements)  |  Spearman rho={cc.get('spearman_rho', float('nan')):.2f}, n={cc.get('n')} cities")
     ax.set_xlabel("Mean AQI, 2015-2020 (CPCB)")
     ax.set_ylabel("Air-pollution headlines per 1,000 supplement headlines")
-    ax.legend(fontsize=8)
+    ax.legend(fontsize=8, loc="upper left")
+    if susp:
+        ax.text(0.99, 0.02, "Excluded (implausible AQI): " + ", ".join(sorted(susp)), transform=ax.transAxes,
+                ha="right", fontsize=7, color="gray")
     _save(fig, figd / "fig_q2_scatter_city.png")
 
     # 2 scatter B

@@ -5,6 +5,14 @@ import numpy as np
 import pandas as pd
 from .config import CITY_ALIASES, DATA_RAW, DATA_PROCESSED
 
+# Extra spellings seen in print for places with unusual transliterations
+EXTRA_TEXT_PATTERNS = {
+    "Brajrajnagar": ["brajarajnagar", "braj raj nagar"],
+    "Jorapokhar": ["jorapokhari", "jora pokhar"],
+}
+AQI_CAP = 500
+SUSPECT_SHARE_OVER_CAP = 0.05
+
 BAND_BINS = [-0.01, 50, 100, 200, 300, 400, np.inf]
 BAND_LABELS = ["Good (0-50)", "Satisfactory (51-100)", "Moderate (101-200)",
                "Poor (201-300)", "Very Poor (301-400)", "Severe (401+)"]
@@ -32,7 +40,21 @@ def read_aqi(path=None):
     out = out.dropna(subset=["date"])
     out = out[(out["date"] >= "2015-01-01") & (out["date"] <= "2020-07-01")]
     out = out.groupby(["aqi_city", "date"], as_index=False)["AQI"].mean()
+    # The CPCB index tops out at 500; larger values are extrapolations or sensor/computation artifacts.
+    out["aqi_raw"] = out["AQI"]
+    out["AQI"] = out["AQI"].clip(upper=AQI_CAP)
     return out
+
+
+def aqi_quality(aqi, thr=SUSPECT_SHARE_OVER_CAP):
+    """Per-city AQI sanity table. A city is 'suspect' if more than `thr` of its valid days exceed the 500 cap."""
+    v = aqi.dropna(subset=["aqi_raw"])
+    g = v.groupby("aqi_city").agg(
+        n_valid=("aqi_raw", "size"),
+        share_over500=("aqi_raw", lambda x: float((x > AQI_CAP).mean())),
+        mean_raw=("aqi_raw", "mean"), max_raw=("aqi_raw", "max"), mean_capped=("AQI", "mean")).reset_index()
+    g["suspect"] = g["share_over500"] > thr
+    return g
 
 
 def resolve_supplements(actual_slugs):
@@ -62,16 +84,19 @@ def resolve_supplements(actual_slugs):
 
 
 def city_regex(city):
-    pats = CITY_ALIASES[city]["text_patterns"]
+    pats = list(CITY_ALIASES[city]["text_patterns"]) + EXTRA_TEXT_PATTERNS.get(city, [])
     return r"\b(?:" + "|".join(re.escape(p) for p in pats) + r")\b"
 
 
-def build_model_frame(proc_dir=None, aqi_path=None):
+def build_model_frame(proc_dir=None, aqi_path=None, drop_suspect=True):
     """Daily frame for supplement cities: headline counts joined with AQI (3-day mean and lags 0-7)."""
     proc = Path(proc_dir) if proc_dir else DATA_PROCESSED
     dc = pd.read_parquet(proc / "agg_daily_city.parquet")
     dc["date"] = pd.to_datetime(dc["date"])
     aqi = read_aqi(aqi_path)
+    if drop_suspect:
+        bad = set(aqi_quality(aqi).query("suspect")["aqi_city"])
+        aqi = aqi[~aqi["aqi_city"].isin(bad)]
     frames = []
     for city, g in aqi.groupby("aqi_city"):
         s = g.set_index("date")["AQI"].sort_index().asfreq("D")

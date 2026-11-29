@@ -32,6 +32,248 @@
     }
   },
   "q2": {
+    "aqi_quality": {
+      "rule": "AQI capped at 500 (CPCB scale maximum); a city is excluded from the primary analysis if more than 5% of its valid days exceed 500 before capping",
+      "suspect_cities": [
+        "Ahmedabad"
+      ],
+      "table": [
+        {
+          "aqi_city": "Ahmedabad",
+          "n_valid": 1334,
+          "share_over500": 0.309,
+          "mean_raw": 452.123,
+          "max_raw": 2049.0,
+          "mean_capped": 356.046,
+          "suspect": true
+        },
+        {
+          "aqi_city": "Aizawl",
+          "n_valid": 111,
+          "share_over500": 0.0,
+          "mean_raw": 34.766,
+          "max_raw": 92.0,
+          "mean_capped": 34.766,
+          "suspect": false
+        },
+        {
+          "aqi_city": "Amaravati",
+          "n_valid": 841,
+          "share_over500": 0.0,
+          "mean_raw": 95.3,
+          "max_raw": 312.0,
+          "mean_capped": 95.3,
+          "suspect": false
+        },
+        {
+          "aqi_city": "Amritsar",
+          "n_valid": 1126,
+          "share_over500": 0.004,
+          "mean_raw": 119.921,
+          "max_raw": 869.0,
+          "mean_capped": 119.179,
+          "suspect": false
+        },
+        {
+          "aqi_city": "Bengaluru",
+          "n_valid": 1910,
+          "share_over500": 0.0,
+          "mean_raw": 94.318,
+          "max_raw": 352.0,
+          "mean_capped": 94.318,
+          "suspect": false
+        },
+        {
+          "aqi_city": "Bhopal",
+          "n_valid": 278,
+          "share_over500": 0.0,
+          "mean_raw": 132.827,
+          "max_raw": 312.0,
+          "mean_capped": 132.827,
+          "suspect": false
+        },
+        {
+          "aqi_city": "Brajrajnagar",
+          "n_valid": 713,
+          "share_over500": 0.0,
+          "mean_raw": 150.281,
+          "max_raw": 355.0,
+          "mean_capped": 150.281,
+          "suspect": false
+        },
+        {
+          "aqi_city": "Chandigarh",
+          "n_valid": 299,
+          "share_over500": 0.0,
+          "mean_raw": 96.498,
+          "max_raw": 335.0,
+          "mean_capped": 96.498,
+          "suspect": false
+        },
+        {
+          "aqi_city": "Chennai",
+          "n_valid": 1884,
+          "share_over500": 0.0,
+          "mean_raw": 114.503,
+          "max_raw": 449.0,
+          "mean_capped": 114.503,
+          "suspect": false
+        },
+        {
+          "aqi_city": "Coimbatore",
+          "n_valid": 344,
+          "share_over500": 0.0,
+          "mean_raw": 73.023,
+          "max_raw": 120.0,
+          "mean_capped": 73.023,
+          "suspect": false
+        },
+        {
+          "aqi_city": "Delhi",
+          "n_valid": 1999,
+          "share_over500": 0.024,
+          "mean_raw": 259.488,
+          "max_raw": 716.0,
+          "mean_capped": 258.058,
+          "suspect": false
+        },
+        {
+          "aqi_city": "Ernakulam",
+          "n_valid": 153,
+          "share_over500": 0.0,
+          "mean_raw": 92.359,
+          "max_raw": 180.0,
+          "mean_capped": 92.359,
+          "suspect": false
+        },
+        {
+          "aqi_city": "Gurugram",
+          "n_valid": 1453,
+          "share_over500": 0.015,
+          "mean_raw": 225.124,
+          "max_raw": 891.0,
+          "mean_capped": 223.656,
+          "suspect": false
+        },
+        {
+          "aqi_city": "Guwahati",
+          "n_valid": 495,
+          "share_over500": 0.004,
+          "mean_raw": 140.111,
+          "max_raw": 956.0,
+          "mean_capped": 138.507,
+          "suspect": false
+        },
+        {
+          "aqi_city": "Hyderabad",
+          "n_valid": 1880,
+          "share_over500": 0.002,
+          "mean_raw": 109.207,
+          "max_raw": 737.0,
+          "mean_capped": 108.989,
+          "suspect": false
+        },
+        {
+          "aqi_city": "Jaipur",
+          "n_valid": 1094,
+          "share_over500": 0.0,
+          "mean_raw": 133.679,
+          "max_raw": 457.0,
+          "mean_capped": 133.679,
+          "suspect": false
+        },
+        {
+          "aqi_city": "Jorapokhar",
+          "n_valid": 771,
+          "share_over500": 0.009,
+          "mean_raw": 159.252,
+          "max_raw": 604.0,
+          "mean_capped": 158.712,
+          "suspect": false
+        },
+        {
+          "aqi_city": "Kochi",
+          "n_valid": 158,
+          "share_over500": 0.0,
+          "mean_raw": 104.285,
+          "max_raw": 277.0,
+          "mean_capped": 104.285,
+          "suspect": false
+        },
+        {
+          "aqi_city": "Kolkata",
+          "n_valid": 754,
+          "share_over500": 0.0,
+          "mean_raw": 140.566,
+          "max_raw": 475.0,
+          "mean_capped": 140.566,
+          "suspect": false
+        },
+        {
+          "aqi_city": "Lucknow",
+          "n_valid": 1893,
+          "share_over500": 0.008,
+          "mean_raw": 217.973,
+          "max_raw": 707.0,
+          "mean_capped": 217.451,
+          "suspect": false
+        },
+        {
+          "aqi_city": "Mumbai",
+          "n_valid": 775,
+          "share_over500": 0.0,
+          "mean_raw": 105.352,
+          "max_raw": 307.0,
+          "mean_capped": 105.352,
+          "suspect": false
+        },
+        {
+          "aqi_city": "Patna",
+          "n_valid": 1459,
+          "share_over500": 0.017,
+          "mean_raw": 240.782,
+          "max_raw": 619.0,
+          "mean_capped": 240.084,
+          "suspect": false
+        },
+        {
+          "aqi_city": "Shillong",
+          "n_valid": 205,
+          "share_over500": 0.0,
+          "mean_raw": 53.795,
+          "max_raw": 182.0,
+          "mean_capped": 53.795,
+          "suspect": false
+        },
+        {
+          "aqi_city": "Talcher",
+          "n_valid": 698,
+          "share_over500": 0.006,
+          "mean_raw": 172.887,
+          "max_raw": 570.0,
+          "mean_capped": 172.715,
+          "suspect": false
+        },
+        {
+          "aqi_city": "Thiruvananthapuram",
+          "n_valid": 1052,
+          "share_over500": 0.0,
+          "mean_raw": 75.878,
+          "max_raw": 230.0,
+          "mean_capped": 75.878,
+          "suspect": false
+        },
+        {
+          "aqi_city": "Visakhapatnam",
+          "n_valid": 1171,
+          "share_over500": 0.0,
+          "mean_raw": 117.27,
+          "max_raw": 387.0,
+          "mean_capped": 117.27,
+          "suspect": false
+        }
+      ]
+    },
     "mapping": {
       "cities_with_supplement": [
         "Ahmedabad",
@@ -64,125 +306,217 @@
         "Talcher"
       ]
     },
-    "n_cities_included": 26,
+    "n_cities_included": 25,
     "cross_city": {
+      "A_all": {
+        "n": 19,
+        "spearman_rho": 0.6315789473684211,
+        "spearman_p": 0.0037259598816399148,
+        "pearson_r": 0.7521198717492684,
+        "pearson_p": 0.00020379990911700054
+      },
+      "A_excl_delhi": {
+        "n": 18,
+        "spearman_rho": 0.5686274509803922,
+        "spearman_p": 0.013800437611725471,
+        "pearson_r": 0.6418327423122869,
+        "pearson_p": 0.004085207080862741
+      },
+      "B_all": {
+        "n": 22,
+        "spearman_rho": 0.6212553433467995,
+        "spearman_p": 0.002029141335887729,
+        "pearson_r": 0.7084965484004297,
+        "pearson_p": 0.00022404963442053012
+      },
+      "B_excl_delhi": {
+        "n": 21,
+        "spearman_rho": 0.5721721352713293,
+        "spearman_p": 0.00672172840894234,
+        "pearson_r": 0.6499855142292958,
+        "pearson_p": 0.0014251550883166918
+      },
+      "A_vs_poor_share": {
+        "n": 19,
+        "spearman_rho": 0.6625713669874952,
+        "spearman_p": 0.001993191930096123,
+        "pearson_r": 0.7893787907051812,
+        "pearson_p": 5.859057828987251e-05
+      },
+      "note": "n is the number of cities (small); treat as fragile"
+    },
+    "cross_city_sensitivity_incl_suspect": {
+      "suspect_cities_included": [
+        "Ahmedabad"
+      ],
       "A_all": {
         "n": 20,
         "spearman_rho": 0.5067669172932331,
         "spearman_p": 0.022588172380591853,
-        "pearson_r": 0.38333651321401374,
-        "pearson_p": 0.09523870138826206
-      },
-      "A_excl_delhi": {
-        "n": 19,
-        "spearman_rho": 0.44912280701754387,
-        "spearman_p": 0.053731734799895854,
-        "pearson_r": 0.2703221752047089,
-        "pearson_p": 0.2630069322868533
+        "pearson_r": 0.4841172185700457,
+        "pearson_p": 0.030545256820846214
       },
       "B_all": {
         "n": 23,
         "spearman_rho": 0.5539072937095654,
         "spearman_p": 0.006101243163506046,
-        "pearson_r": 0.38224987852645154,
-        "pearson_p": 0.07185390628862075
-      },
-      "B_excl_delhi": {
-        "n": 22,
-        "spearman_rho": 0.5115887950217048,
-        "spearman_p": 0.014946391292968488,
-        "pearson_r": 0.3050178806260379,
-        "pearson_p": 0.1674925259099388
-      },
-      "A_vs_poor_share": {
-        "n": 20,
-        "spearman_rho": 0.5385483645238699,
-        "spearman_p": 0.01429177011923363,
-        "pearson_r": 0.587929701481946,
-        "pearson_p": 0.006404682373150664
-      },
-      "note": "n is the number of cities (small); treat as fragile"
+        "pearson_r": 0.47348774780201414,
+        "pearson_p": 0.022481654815805035
+      }
     },
     "delhi_excess_A": {
       "model": "Poisson, log(mean_aqi) with log(exposure) offset, fit on non-Delhi city-years",
-      "aqi_elasticity": 0.6726896421850628,
+      "aqi_elasticity": 1.5707998145027424,
       "aqi_elasticity_ci95": [
-        -0.13105406957288313,
-        1.4764333539430088
+        0.5231227748579148,
+        2.61847685414757
       ],
-      "overdispersion": 15.18398998461957,
+      "overdispersion": 9.038079770722259,
       "converged": true,
       "delhi_actual": 959.0,
-      "delhi_predicted": 303.292976998248,
-      "ratio_actual_over_predicted": 3.1619591376345646,
+      "delhi_predicted": 560.6101145172446,
+      "ratio_actual_over_predicted": 1.7106362785227642,
       "ratio_ci95_bootstrap": [
-        0.9266037512214528,
-        6.39615716901717
+        0.8186701089359092,
+        4.552297488649662
       ],
       "bootstrap_failed": 0,
-      "bootstrap_ok": 500
+      "bootstrap_ok": 500,
+      "leave_one_city_out": {
+        "min": 1.1534748238010843,
+        "max": 3.358441330589608,
+        "most_influential_city": "Gurugram",
+        "by_city": {
+          "Amaravati": 1.7077193536194217,
+          "Amritsar": 1.7100630152772793,
+          "Bengaluru": 1.6708042253522828,
+          "Bhopal": 1.7113161402866086,
+          "Chandigarh": 1.7003735449355886,
+          "Chennai": 1.6950179933929308,
+          "Coimbatore": 1.716968579516216,
+          "Gurugram": 3.358441330589608,
+          "Guwahati": 1.7109477852932367,
+          "Hyderabad": 1.679794520429526,
+          "Jaipur": 1.690310254093716,
+          "Kochi": 1.7089170364549922,
+          "Kolkata": 1.7570688080960701,
+          "Lucknow": 1.1534748238010843,
+          "Mumbai": 1.7077859780889144,
+          "Patna": 1.5820390929825119,
+          "Thiruvananthapuram": 1.7272950899918984,
+          "Visakhapatnam": 1.7091313410351616
+        }
+      }
     },
     "delhi_excess_B": {
       "model": "Poisson, log(mean_aqi) with log(exposure) offset, fit on non-Delhi city-years",
-      "aqi_elasticity": 0.8304921286436243,
+      "aqi_elasticity": 1.8854063997162858,
       "aqi_elasticity_ci95": [
-        -0.06754233504548168,
-        1.7285265923327304
+        1.1515489486332826,
+        2.619263850799289
       ],
-      "overdispersion": 5.51147302994668,
+      "overdispersion": 2.6646436833987455,
       "converged": true,
       "delhi_actual": 752.0,
-      "delhi_predicted": 365.0602186867746,
-      "ratio_actual_over_predicted": 2.0599341191027545,
+      "delhi_predicted": 739.3622796277708,
+      "ratio_actual_over_predicted": 1.017092730749791,
       "ratio_ci95_bootstrap": [
-        0.7031360740227065,
-        4.68258461573856
+        0.6549429966494922,
+        2.3594390330806854
       ],
       "bootstrap_failed": 0,
-      "bootstrap_ok": 500
+      "bootstrap_ok": 500,
+      "leave_one_city_out": {
+        "min": 0.7473093338484962,
+        "max": 1.596544744535089,
+        "most_influential_city": "Gurugram",
+        "by_city": {
+          "Amaravati": 1.0170392188557484,
+          "Amritsar": 1.0165700172314942,
+          "Bengaluru": 0.9830146217393355,
+          "Bhopal": 1.0173707419091071,
+          "Chandigarh": 1.0159713545432916,
+          "Chennai": 0.994814997806659,
+          "Coimbatore": 1.017914892538103,
+          "Ernakulam": 1.017365824150033,
+          "Gurugram": 1.596544744535089,
+          "Guwahati": 1.0174031764692668,
+          "Hyderabad": 1.0060157805194414,
+          "Jaipur": 1.017035990655139,
+          "Kochi": 1.0161566723659023,
+          "Kolkata": 1.0383360796250647,
+          "Lucknow": 0.7473093338484962,
+          "Mumbai": 1.0148097462743884,
+          "Patna": 1.0505375186524952,
+          "Shillong": 1.0171020205803356,
+          "Talcher": 1.0169185591373386,
+          "Thiruvananthapuram": 1.017337220097311,
+          "Visakhapatnam": 1.0211604494304003
+        }
+      }
     },
     "delhi_vs_peers_A": {
       "peer_rule": "AQI >= 0.8 x Delhi",
       "peers": [
-        "Ahmedabad",
         "Gurugram",
         "Lucknow",
         "Patna"
       ],
       "delhi_rate": 20.303601295704276,
-      "peer_median_rate": 5.636533121724216,
-      "ratio": 3.602143526390457,
+      "peer_median_rate": 6.949270326615705,
+      "ratio": 2.9216882264518453,
       "ratio_ci95": [
         0.9054661091598026,
-        7.561767334739253
+        4.695781597059535
       ],
       "note": "CI resamples peers only (Delhi's own sampling error is not included)"
     },
     "delhi_vs_peers_B": {
       "peer_rule": "AQI >= 0.8 x Delhi",
       "peers": [
-        "Ahmedabad",
         "Gurugram",
         "Lucknow",
         "Patna"
       ],
       "delhi_rate": 29.86853080192239,
-      "peer_median_rate": 17.88735540771784,
-      "ratio": 1.6698125643008714,
+      "peer_median_rate": 23.93005062126093,
+      "ratio": 1.2481599506264875,
       "ratio_ci95": [
         0.7508616771038823,
-        7.340765839395541
+        2.5216874365557427
       ],
       "note": "CI resamples peers only (Delhi's own sampling error is not included)"
     },
+    "delhi_vs_peers_A_excl_gurugram": {
+      "peer_rule": "3 cities closest in AQI to Delhi",
+      "peers": [
+        "Patna",
+        "Lucknow",
+        "Guwahati"
+      ],
+      "delhi_rate": 20.303601295704276,
+      "peer_median_rate": 6.949270326615705,
+      "ratio": 2.9216882264518453,
+      "ratio_ci95": [
+        2.126802235725023,
+        4.695781597059535
+      ],
+      "note": "CI resamples peers only (Delhi's own sampling error is not included)"
+    },
+    "delhi_vs_gurugram_A": {
+      "delhi_per1000": 20.303601295704276,
+      "gurugram_per1000": 22.42336967702119,
+      "note": "Gurugram is in the Delhi NCR; similar coverage suggests a regional rather than a Delhi-only effect"
+    },
+    "high_aqi_cutoff": 138.8400683296305,
     "daily_panel": {
       "elasticity_pooled": {
-        "beta": 0.8828481670520398,
-        "se": 0.14114653483220005,
-        "irr": 2.4177761394933612,
-        "irr_lo": 1.7993492548482608,
-        "irr_hi": 3.248753095016223,
-        "p": 5.2492721247521246e-06
+        "beta": 0.9271062548516591,
+        "se": 0.1300044728074409,
+        "irr": 2.527185555440291,
+        "irr_lo": 1.9231740893660674,
+        "irr_hi": 3.320898959142735,
+        "p": 1.2096150010521e-06
       },
       "elasticity_note": "beta = % change in daily pollution coverage per 1% change in 3-day mean AQI; comparable across cities, unlike IRR per +100 AQI",
       "fixed_effects": [
@@ -190,53 +524,54 @@
         "ym",
         "dow"
       ],
-      "n_obs": 20664,
-      "n_cities": 20,
-      "n_pollution_headlines": 2105.0,
+      "n_obs": 19325,
+      "n_cities": 19,
+      "n_pollution_headlines": 2052.0,
       "regressor": "3-day trailing mean AQI / 100",
       "irr_per_100_aqi_pooled": {
-        "beta": 0.27981306799482436,
-        "se": 0.0992301385282585,
-        "irr": 1.3228825001445113,
-        "irr_lo": 1.0747864612313416,
-        "irr_hi": 1.6282472587007322,
-        "p": 0.010940048143898373
+        "beta": 0.441131137758494,
+        "se": 0.04323262853670657,
+        "irr": 1.554464537971908,
+        "irr_lo": 1.4194972442950853,
+        "irr_hi": 1.7022646641432326,
+        "p": 6.54272969136116e-09
       },
       "irr_per_100_aqi_non_delhi": {
-        "beta": 0.2148190169622736,
-        "se": 0.09561198999095498,
-        "irr": 1.2396375232981143,
-        "irr_lo": 1.0148094105665262,
-        "irr_hi": 1.5142756592203905,
-        "p": 0.03673302746784146
+        "beta": 0.4182481397627536,
+        "se": 0.061768149965122456,
+        "irr": 1.5192976257844066,
+        "irr_lo": 1.3343950887415297,
+        "irr_hi": 1.7298214713088194,
+        "p": 2.4155422670979476e-06
       },
       "irr_per_100_aqi_delhi": {
-        "beta": 0.38543274893191937,
-        "se": 0.030308793711929474,
-        "irr": 1.4702504330974742,
-        "irr_lo": 1.3798788626568934,
-        "irr_hi": 1.5665406540550806
+        "beta": 0.45883633754852493,
+        "se": 0.029912979918678653,
+        "irr": 1.5822317296673452,
+        "irr_lo": 1.4858566858557052,
+        "irr_hi": 1.6848578131371916
       },
       "delhi_interaction": {
-        "beta": 0.1706137319696458,
-        "se": 0.08217210132520826,
-        "irr": 1.1860325340796425,
-        "irr_lo": 0.9986264914222289,
-        "irr_hi": 1.4086079069382742,
-        "p": 0.05167916566320896
+        "beta": 0.04058819778577136,
+        "se": 0.047479954390689486,
+        "irr": 1.0414231568685863,
+        "irr_lo": 0.9425526634671634,
+        "irr_hi": 1.1506648208627297,
+        "p": 0.40386962001996984
       },
-      "dispersion_pooled": 1.137230559965075,
+      "dispersion_pooled": 1.0594199617251894,
       "converged": true,
       "note": "cluster-robust SE by city with ~20 clusters: CIs are approximate"
     },
     "neglect_flags": [
       {
         "aqi_city": "Ahmedabad",
-        "mean_aqi": 422.90858255244717,
-        "ratioA": 0.28349588393696445,
-        "ratioB": 0.17637314800215012,
+        "mean_aqi": 338.3809735082678,
+        "ratioA": 0.12893691828116394,
+        "ratioB": 0.0702912174861163,
         "n_city_years": 4,
-        "flag": "coverage gap (below expected on both measures, high AQI)"
+        "B_men": 3195.0,
+        "flag": "excluded (AQI data quality)"
       },
       {
         "aqi_city": "Aizawl",
@@ -244,38 +579,43 @@
         "ratioA": null,
         "ratioB": null,
         "n_city_years": 1,
+        "B_men": 0.0,
         "flag": "unclear (fewer than 3 city-years)"
       },
       {
         "aqi_city": "Amaravati",
         "mean_aqi": 86.58541465166485,
-        "ratioA": 0.9799302788237826,
-        "ratioB": 1.177208542683948,
+        "ratioA": 1.3393784527240424,
+        "ratioB": 1.808580719610457,
         "n_city_years": 3,
+        "B_men": 148.0,
         "flag": "not flagged"
       },
       {
         "aqi_city": "Amritsar",
-        "mean_aqi": 118.36765164827779,
-        "ratioA": 2.534624331838709,
-        "ratioB": 0.6032838470412928,
+        "mean_aqi": 117.71679998207524,
+        "ratioA": 2.708680929341538,
+        "ratioB": 0.6340508350085223,
         "n_city_years": 4,
+        "B_men": 409.0,
         "flag": "not flagged"
       },
       {
         "aqi_city": "Bengaluru",
         "mean_aqi": 93.81740287054849,
-        "ratioA": 0.950091406408436,
-        "ratioB": 0.8878861887437697,
+        "ratioA": 1.285126237568035,
+        "ratioB": 1.26811208027677,
         "n_city_years": 6,
+        "B_men": 7879.0,
         "flag": "not flagged"
       },
       {
         "aqi_city": "Bhopal",
         "mean_aqi": 114.7514450867052,
-        "ratioA": 0.3605463455004826,
-        "ratioB": 0.4580219316009118,
+        "ratioA": 0.4093926221807001,
+        "ratioB": 0.528566795533542,
         "n_city_years": 1,
+        "B_men": 291.0,
         "flag": "unclear (fewer than 3 city-years)"
       },
       {
@@ -284,38 +624,43 @@
         "ratioA": null,
         "ratioB": null,
         "n_city_years": 3,
-        "flag": "not flagged (no city desk)"
+        "B_men": 0.0,
+        "flag": "near-silence: fewer than 10 TOI headlines mention it (high AQI)"
       },
       {
         "aqi_city": "Chandigarh",
         "mean_aqi": 71.3956043956044,
-        "ratioA": 1.41222453217624,
-        "ratioB": 0.7515828947429979,
+        "ratioA": 2.4556768557686075,
+        "ratioB": 1.430850567520772,
         "n_city_years": 1,
+        "B_men": 263.0,
         "flag": "unclear (fewer than 3 city-years)"
       },
       {
         "aqi_city": "Chennai",
         "mean_aqi": 113.35347342520623,
-        "ratioA": 0.5573052069468456,
-        "ratioB": 0.48133351991158174,
+        "ratioA": 0.6213652277805077,
+        "ratioB": 0.5432454348974406,
         "n_city_years": 6,
+        "B_men": 8662.0,
         "flag": "not flagged"
       },
       {
         "aqi_city": "Coimbatore",
         "mean_aqi": 72.6126568466994,
-        "ratioA": 0.2961323738852831,
-        "ratioB": 0.4838847250710874,
+        "ratioA": 0.5160690951302557,
+        "ratioB": 0.9136218859824132,
         "n_city_years": 2,
+        "B_men": 407.0,
         "flag": "unclear (fewer than 3 city-years)"
       },
       {
         "aqi_city": "Delhi",
-        "mean_aqi": 253.00953224733402,
-        "ratioA": 3.1619591376345646,
-        "ratioB": 2.0599341191027545,
+        "mean_aqi": 251.69601831782805,
+        "ratioA": 1.710636278522764,
+        "ratioB": 1.017092730749791,
         "n_city_years": 6,
+        "B_men": 25177.0,
         "flag": "reference (see delhi_excess)"
       },
       {
@@ -324,86 +669,97 @@
         "ratioA": null,
         "ratioB": 0.0,
         "n_city_years": 1,
+        "B_men": 34.0,
         "flag": "unclear (fewer than 3 city-years)"
       },
       {
         "aqi_city": "Gurugram",
-        "mean_aqi": 219.88928283645336,
-        "ratioA": 3.727806246591267,
-        "ratioB": 2.9555368006421934,
+        "mean_aqi": 218.44802412078124,
+        "ratioA": 2.201009701189039,
+        "ratioB": 1.609807135870559,
         "n_city_years": 5,
-        "flag": "not flagged"
+        "B_men": 3620.0,
+        "flag": "coverage surplus (above expected on both measures)"
       },
       {
         "aqi_city": "Guwahati",
-        "mean_aqi": 144.53454707860445,
-        "ratioA": 2.3760859882948533,
-        "ratioB": 4.562067083657955,
+        "mean_aqi": 143.26211118116856,
+        "ratioA": 2.4720451339385012,
+        "ratioB": 4.645314583343926,
         "n_city_years": 2,
+        "B_men": 52.0,
         "flag": "unclear (fewer than 3 city-years)"
       },
       {
         "aqi_city": "Hyderabad",
-        "mean_aqi": 108.28348872634005,
-        "ratioA": 0.7880283964356232,
-        "ratioB": 0.6613537685774608,
+        "mean_aqi": 108.06145499444968,
+        "ratioA": 0.9472845140125676,
+        "ratioB": 0.8249579855926664,
         "n_city_years": 6,
+        "B_men": 6361.0,
         "flag": "not flagged"
       },
       {
         "aqi_city": "Jaipur",
         "mean_aqi": 132.9495165383984,
-        "ratioA": 0.5238280307562071,
-        "ratioB": 0.9681806479154157,
+        "ratioA": 0.5148667822989927,
+        "ratioB": 0.9705365724306476,
         "n_city_years": 4,
+        "B_men": 2005.0,
         "flag": "not flagged"
       },
       {
         "aqi_city": "Jorapokhar",
-        "mean_aqi": 162.71343275068247,
+        "mean_aqi": 162.19171657906531,
         "ratioA": null,
         "ratioB": null,
         "n_city_years": 3,
-        "flag": "not flagged (no city desk)"
+        "B_men": 0.0,
+        "flag": "near-silence: fewer than 10 TOI headlines mention it (high AQI)"
       },
       {
         "aqi_city": "Kochi",
         "mean_aqi": 104.28481012658227,
-        "ratioA": 1.2862526197936146,
-        "ratioB": 1.4724800825381503,
+        "ratioA": 1.5915126174340695,
+        "ratioB": 1.8796678839455732,
         "n_city_years": 1,
+        "B_men": 196.0,
         "flag": "unclear (fewer than 3 city-years)"
       },
       {
         "aqi_city": "Kolkata",
         "mean_aqi": 138.84006832963053,
-        "ratioA": 1.8255352094286694,
-        "ratioB": 1.4302810409347928,
+        "ratioA": 1.7183589863182565,
+        "ratioB": 1.3459122847975853,
         "n_city_years": 3,
+        "B_men": 3840.0,
         "flag": "not flagged"
       },
       {
         "aqi_city": "Lucknow",
-        "mean_aqi": 212.71507433032517,
-        "ratioA": 0.752521320026933,
-        "ratioB": 0.9379620446426592,
+        "mean_aqi": 212.16891979090974,
+        "ratioA": 0.4715844652861528,
+        "ratioB": 0.5527195831863614,
         "n_city_years": 6,
-        "flag": "not flagged"
+        "B_men": 5150.0,
+        "flag": "coverage gap (below expected on both measures, high AQI)"
       },
       {
         "aqi_city": "Mumbai",
         "mean_aqi": 104.71044191473266,
-        "ratioA": 0.8621818399494797,
-        "ratioB": 0.8420523564391674,
+        "ratioA": 1.055171370630042,
+        "ratioB": 1.0590521578737229,
         "n_city_years": 3,
+        "B_men": 7117.0,
         "flag": "not flagged"
       },
       {
         "aqi_city": "Patna",
-        "mean_aqi": 216.617763015849,
-        "ratioA": 1.2256274016151756,
-        "ratioB": 1.9229709074638697,
+        "mean_aqi": 216.01028925102727,
+        "ratioA": 0.7771411718389752,
+        "ratioB": 1.1485845587071697,
         "n_city_years": 4,
+        "B_men": 2173.0,
         "flag": "not flagged"
       },
       {
@@ -412,48 +768,52 @@
         "ratioA": null,
         "ratioB": 0.0,
         "n_city_years": 1,
+        "B_men": 1.0,
         "flag": "unclear (fewer than 3 city-years)"
       },
       {
         "aqi_city": "Talcher",
-        "mean_aqi": 171.82005995900522,
+        "mean_aqi": 171.67803069331717,
         "ratioA": null,
         "ratioB": 0.0,
         "n_city_years": 3,
-        "flag": "unclear (no TOI city desk; low on mention measure only)"
+        "B_men": 5.0,
+        "flag": "near-silence: fewer than 10 TOI headlines mention it (high AQI)"
       },
       {
         "aqi_city": "Thiruvananthapuram",
         "mean_aqi": 73.69375423926334,
-        "ratioA": 0.2220554125785952,
-        "ratioB": 0.5272075951179067,
+        "ratioA": 0.36474737047240835,
+        "ratioB": 0.9480059581518011,
         "n_city_years": 4,
+        "B_men": 360.0,
         "flag": "not flagged"
       },
       {
         "aqi_city": "Visakhapatnam",
         "mean_aqi": 115.603522887887,
-        "ratioA": 0.5781647276743646,
-        "ratioB": 0.28518920497160866,
+        "ratioA": 0.6558662399046374,
+        "ratioB": 0.33166761261352334,
         "n_city_years": 5,
-        "flag": "coverage gap (below expected on both measures, high AQI)"
+        "B_men": 964.0,
+        "flag": "not flagged"
       }
     ],
     "delhi_lags": {
       "cumulative_irr_lags0_7_per_100_aqi": {
-        "beta": 0.25237387597016536,
-        "se": 0.10604009542623048,
-        "irr": 1.287077154559981,
-        "irr_lo": 1.041432512847098,
-        "irr_hi": 1.5906624590214158
+        "beta": 0.24077536313546619,
+        "se": 0.12713645547737124,
+        "irr": 1.2722352122772007,
+        "irr_lo": 0.9869521986863877,
+        "irr_hi": 1.6399805760727955
       },
       "same_day_irr": {
-        "beta": 0.09437646217876193,
-        "se": 0.052743592628308404,
-        "irr": 1.0989733899684069,
-        "irr_lo": 0.9891000733440666,
-        "irr_hi": 1.2210518878796293,
-        "p": 0.07821808308107081
+        "beta": 0.14962775937435757,
+        "se": 0.06952032881176648,
+        "irr": 1.1614018413065579,
+        "irr_lo": 1.0108444547168254,
+        "irr_hi": 1.334383574739129,
+        "p": 0.035093242022194104
       },
       "n_days": 1961,
       "note": "lags are highly collinear; read the cumulative effect, not single lags"
@@ -462,11 +822,11 @@
       {
         "band": "Good (0-50)",
         "delhi_rate": 3.669724770642202,
-        "other_rate": 2.386882523868825,
-        "ratio": 1.5374551256481852,
+        "other_rate": 2.3893621441928112,
+        "ratio": 1.5358595931392103,
         "ratio_ci95": [
-          0.3624739618611979,
-          6.52120845106947
+          0.3620977954416657,
+          6.514440903901487
         ],
         "delhi_events": 2.0,
         "other_events": 23.0
@@ -474,79 +834,79 @@
       {
         "band": "Satisfactory (51-100)",
         "delhi_rate": 6.518196632265074,
-        "other_rate": 2.4035823254384616,
-        "ratio": 2.7118674335716895,
+        "other_rate": 2.4023292630273776,
+        "ratio": 2.713281952054709,
         "ratio_ci95": [
-          1.7792671852097963,
-          4.133288714814101
+          1.7798539033161165,
+          4.136237776386908
         ],
         "delhi_events": 24.0,
-        "other_events": 219.0
+        "other_events": 217.0
       },
       {
         "band": "Moderate (101-200)",
         "delhi_rate": 8.576186511240634,
-        "other_rate": 3.469394585067101,
-        "ratio": 2.471954775093639,
+        "other_rate": 3.5406190893573832,
+        "ratio": 2.42222794793698,
         "ratio_ci95": [
-          1.9782004530181223,
-          3.0889490500244383
+          1.9377068244416713,
+          3.027902961252953
         ],
         "delhi_events": 103.0,
-        "other_events": 311.0
+        "other_events": 307.0
       },
       {
         "band": "Poor (201-300)",
         "delhi_rate": 15.129293708992668,
-        "other_rate": 8.15485258535711,
-        "ratio": 1.855250423062079,
+        "other_rate": 9.23898531375167,
+        "ratio": 1.6375492757276744,
         "ratio_ci95": [
-          1.5162773394964448,
-          2.2700030150256647
+          1.3347395261372192,
+          2.009056881829803
         ],
         "delhi_events": 196.0,
-        "other_events": 182.0
+        "other_events": 173.0
       },
       {
         "band": "Very Poor (301-400)",
         "delhi_rate": 25.086714527708317,
-        "other_rate": 13.477088948787062,
-        "ratio": 1.861434217955957,
+        "other_rate": 15.674926146982576,
+        "ratio": 1.6004358995042225,
         "ratio_ci95": [
-          1.5801038678361659,
-          2.1928541650380735
+          1.357399653092456,
+          1.8869866826519859
         ],
         "delhi_events": 311.0,
-        "other_events": 265.0
+        "other_events": 260.0
       },
       {
         "band": "Severe (401+)",
         "delhi_rate": 57.2289156626506,
-        "other_rate": 8.933263268523383,
-        "ratio": 6.4062721474131825,
+        "other_rate": 19.813519813519815,
+        "ratio": 2.8883770375620124,
         "ratio_ci95": [
-          5.243170897648706,
-          7.827386066154432
+          2.311929480829921,
+          3.6085537990201555
         ],
         "delhi_events": 323.0,
-        "other_events": 136.0
+        "other_events": 102.0
       }
     ],
     "delhi_monthly": {
       "lag-1": {
         "n_months": 65,
-        "spearman_rho": 0.575902271693816,
-        "p": 5.187629823854342e-07
+        "spearman_rho": 0.5761208055501867,
+        "p": 5.124640403919658e-07
       },
       "lag0": {
         "n_months": 66,
-        "spearman_rho": 0.6304626914307656,
-        "p": 1.402923848518993e-08
+        "spearman_rho": 0.6221127451830897,
+        "p": 2.4637280829043186e-08
       },
       "lag1": {
         "n_months": 65,
-        "spearman_rho": 0.3102525158895422,
-        "p": 0.011896402401020363
+        "spearman_rho": 0.3068433877301587,
+        "p": 0.012913660880850811
       }
     }
   },
@@ -560,6 +920,7 @@
       "baseline_2017_2019_days": 366,
       "post_days": 122
     },
+    "displacement_note": "Use ratio_per_day against the 2019 baseline (total daily volume was unchanged). Against 2017_2019 total volume differs (see volume_stability), so read share_ratio instead.",
     "displacement": [
       {
         "baseline": "2019",
@@ -572,6 +933,10 @@
         "verdict": "no detectable change",
         "share_per1000_post": 2.2343064614171415,
         "share_per1000_base": 2.839696661304619,
+        "share_ratio": 0.7868116661413589,
+        "share_ratio_lo95": 0.5719488891365874,
+        "share_ratio_hi95": 1.072374181957615,
+        "share_verdict": "no detectable change",
         "share_of_noncovid_per1000_post": 2.8388335733817605
       },
       {
@@ -580,11 +945,15 @@
         "per_day_post": 0.5245901639344263,
         "per_day_base": 2.3278688524590163,
         "ratio_per_day": 0.22535211267605637,
-        "ratio_lo95": 0.1666530944625407,
-        "ratio_hi95": 0.29109818663727494,
-        "verdict": "displaced (fewer headlines/day)",
+        "ratio_lo95": 0.16785714285714287,
+        "ratio_hi95": 0.2947808171373349,
+        "verdict": "displaced (fewer)",
         "share_per1000_post": 1.0514383347845373,
         "share_per1000_base": 4.661698565378681,
+        "share_ratio": 0.22554833180191403,
+        "share_ratio_lo95": 0.1701280091756252,
+        "share_ratio_hi95": 0.2897410468994428,
+        "share_verdict": "displaced (fewer)",
         "share_of_noncovid_per1000_post": 1.3359216815914168
       },
       {
@@ -593,11 +962,15 @@
         "per_day_post": 0.4426229508196721,
         "per_day_base": 0.639344262295082,
         "ratio_per_day": 0.6923076923076923,
-        "ratio_lo95": 0.46224600870827287,
+        "ratio_lo95": 0.465905199252802,
         "ratio_hi95": 1.0,
         "verdict": "no detectable change",
         "share_per1000_post": 0.8871510949744533,
         "share_per1000_base": 1.2803256623223138,
+        "share_ratio": 0.6929105001029954,
+        "share_ratio_lo95": 0.47577666006771263,
+        "share_ratio_hi95": 1.0009038915012853,
+        "share_verdict": "no detectable change",
         "share_of_noncovid_per1000_post": 1.127183918842758
       },
       {
@@ -606,11 +979,15 @@
         "per_day_post": 0.5081967213114754,
         "per_day_base": 7.680327868852459,
         "ratio_per_day": 0.06616862326574173,
-        "ratio_lo95": 0.038792489088978886,
-        "ratio_hi95": 0.1040821154960407,
-        "verdict": "displaced (fewer headlines/day)",
+        "ratio_lo95": 0.038081819219622816,
+        "ratio_hi95": 0.10349596326908478,
+        "verdict": "displaced (fewer)",
         "share_per1000_post": 1.0185808868225206,
         "share_per1000_base": 15.380322379436,
+        "share_ratio": 0.06622623776627705,
+        "share_ratio_lo95": 0.038316233479774295,
+        "share_ratio_hi95": 0.10306303502806934,
+        "share_verdict": "displaced (fewer)",
         "share_of_noncovid_per1000_post": 1.2941741290416848
       },
       {
@@ -619,11 +996,15 @@
         "per_day_post": 6.286885245901639,
         "per_day_base": 13.19672131147541,
         "ratio_per_day": 0.47639751552795034,
-        "ratio_lo95": 0.41218853210291156,
-        "ratio_hi95": 0.5564668780133413,
-        "verdict": "displaced (fewer headlines/day)",
+        "ratio_lo95": 0.4135366350236545,
+        "ratio_hi95": 0.5542818610923802,
+        "verdict": "displaced (fewer)",
         "share_per1000_post": 12.600831293433439,
         "share_per1000_base": 26.427234824858015,
+        "share_ratio": 0.47681232550220615,
+        "share_ratio_lo95": 0.41129676833666867,
+        "share_ratio_hi95": 0.5528460236069856,
+        "share_verdict": "displaced (fewer)",
         "share_of_noncovid_per1000_post": 16.010186402822136
       },
       {
@@ -632,11 +1013,15 @@
         "per_day_post": 498.92622950819674,
         "per_day_base": 499.3606557377049,
         "ratio_per_day": 0.9991300351268836,
-        "ratio_lo95": 0.9986378028580613,
-        "ratio_hi95": 0.9996551671761641,
-        "verdict": "displaced (fewer headlines/day)",
-        "share_per1000_post": 1000.0,
-        "share_per1000_base": 1000.0,
+        "ratio_lo95": 0.9985884950030817,
+        "ratio_hi95": 0.9996716092215328,
+        "verdict": "detectable but negligible decrease (<10%)",
+        "share_per1000_post": null,
+        "share_per1000_base": null,
+        "share_ratio": null,
+        "share_ratio_lo95": null,
+        "share_ratio_hi95": null,
+        "share_verdict": null,
         "share_of_noncovid_per1000_post": null
       },
       {
@@ -645,11 +1030,15 @@
         "per_day_post": 1.1147540983606556,
         "per_day_base": 1.598360655737705,
         "ratio_per_day": 0.6974358974358973,
-        "ratio_lo95": 0.5497624128433537,
-        "ratio_hi95": 0.8737925125375027,
-        "verdict": "displaced (fewer headlines/day)",
+        "ratio_lo95": 0.5531232291469905,
+        "ratio_hi95": 0.8724010737721214,
+        "verdict": "displaced (fewer)",
         "share_per1000_post": 2.2343064614171415,
         "share_per1000_base": 2.528876746437958,
+        "share_ratio": 0.8835173420627428,
+        "share_ratio_lo95": 0.700003326887989,
+        "share_ratio_hi95": 1.1044890968005616,
+        "share_verdict": "no detectable change",
         "share_of_noncovid_per1000_post": 2.8388335733817605
       },
       {
@@ -658,11 +1047,15 @@
         "per_day_post": 0.5245901639344263,
         "per_day_base": 1.9153005464480874,
         "ratio_per_day": 0.2738944365192582,
-        "ratio_lo95": 0.20502092050209206,
-        "ratio_hi95": 0.34616261398176285,
-        "verdict": "displaced (fewer headlines/day)",
+        "ratio_lo95": 0.20844402815622165,
+        "ratio_hi95": 0.3447898099430902,
+        "verdict": "displaced (fewer)",
         "share_per1000_post": 1.0514383347845373,
         "share_per1000_base": 3.0303292294923225,
+        "share_ratio": 0.3469716506548323,
+        "share_ratio_lo95": 0.26308665826801486,
+        "share_ratio_hi95": 0.4394437186294898,
+        "share_verdict": "displaced (fewer)",
         "share_of_noncovid_per1000_post": 1.3359216815914168
       },
       {
@@ -671,11 +1064,15 @@
         "per_day_post": 0.4426229508196721,
         "per_day_base": 1.1475409836065573,
         "ratio_per_day": 0.38571428571428573,
-        "ratio_lo95": 0.28081800187964573,
-        "ratio_hi95": 0.5132689089692101,
-        "verdict": "displaced (fewer headlines/day)",
+        "ratio_lo95": 0.2779064396938506,
+        "ratio_hi95": 0.5093056164984642,
+        "verdict": "displaced (fewer)",
         "share_per1000_post": 0.8871510949744533,
         "share_per1000_base": 1.8156038179554572,
+        "share_ratio": 0.4886259249958341,
+        "share_ratio_lo95": 0.34677840318652403,
+        "share_ratio_hi95": 0.6569380261983391,
+        "share_verdict": "displaced (fewer)",
         "share_of_noncovid_per1000_post": 1.127183918842758
       },
       {
@@ -684,11 +1081,15 @@
         "per_day_post": 0.5081967213114754,
         "per_day_base": 8.360655737704919,
         "ratio_per_day": 0.06078431372549019,
-        "ratio_lo95": 0.03584342594471917,
-        "ratio_hi95": 0.0939060939060939,
-        "verdict": "displaced (fewer headlines/day)",
+        "ratio_lo95": 0.034916709900074436,
+        "ratio_hi95": 0.09207985930171964,
+        "verdict": "displaced (fewer)",
         "share_per1000_post": 1.0185808868225206,
         "share_per1000_base": 13.227970673675474,
+        "share_ratio": 0.0770020520872157,
+        "share_ratio_lo95": 0.04693238571150369,
+        "share_ratio_hi95": 0.11878448619421308,
+        "share_verdict": "displaced (fewer)",
         "share_of_noncovid_per1000_post": 1.2941741290416848
       },
       {
@@ -697,11 +1098,15 @@
         "per_day_post": 6.286885245901639,
         "per_day_base": 18.09016393442623,
         "ratio_per_day": 0.3475305845038514,
-        "ratio_lo95": 0.30827670871054413,
-        "ratio_hi95": 0.3928875402933762,
-        "verdict": "displaced (fewer headlines/day)",
+        "ratio_lo95": 0.3066800498288777,
+        "ratio_hi95": 0.3953838854694719,
+        "verdict": "displaced (fewer)",
         "share_per1000_post": 12.600831293433439,
         "share_per1000_base": 28.621697330197815,
+        "share_ratio": 0.44025450860102255,
+        "share_ratio_lo95": 0.39070539348963307,
+        "share_ratio_hi95": 0.49872129528729753,
+        "share_verdict": "displaced (fewer)",
         "share_of_noncovid_per1000_post": 16.010186402822136
       },
       {
@@ -710,11 +1115,15 @@
         "per_day_post": 498.92622950819674,
         "per_day_base": 632.0437158469946,
         "ratio_per_day": 0.7893856342509337,
-        "ratio_lo95": 0.776790556095036,
-        "ratio_hi95": 0.8016610641812384,
-        "verdict": "displaced (fewer headlines/day)",
-        "share_per1000_post": 1000.0,
-        "share_per1000_base": 1000.0,
+        "ratio_lo95": 0.7778061788614149,
+        "ratio_hi95": 0.801209950965812,
+        "verdict": "displaced (fewer)",
+        "share_per1000_post": null,
+        "share_per1000_base": null,
+        "share_ratio": null,
+        "share_ratio_lo95": null,
+        "share_ratio_hi95": null,
+        "share_verdict": null,
         "share_of_noncovid_per1000_post": null
       }
     ],
@@ -724,6 +1133,77 @@
       "total_headlines_post": 60869.0,
       "peak_week_start": "2020-03-16",
       "peak_week_share_per1000": 297.85407725321886
+    },
+    "volume_stability": {
+      "by_year": [
+        {
+          "year": 2015,
+          "mean_per_day": 698.3095890410959,
+          "sd": 2.7566186278156524,
+          "min": 663,
+          "max": 700,
+          "cv": 0.003947559465137781,
+          "mar_jun_mean_per_day": 698.1475409836065
+        },
+        {
+          "year": 2016,
+          "mean_per_day": 699.2076502732241,
+          "sd": 10.558151895571442,
+          "min": 498,
+          "max": 700,
+          "cv": 0.01510016644046402,
+          "mar_jun_mean_per_day": 699.811475409836
+        },
+        {
+          "year": 2017,
+          "mean_per_day": 696.7945205479452,
+          "sd": 33.867452893560156,
+          "min": 84,
+          "max": 700,
+          "cv": 0.04860464870895866,
+          "mar_jun_mean_per_day": 699.4426229508197
+        },
+        {
+          "year": 2018,
+          "mean_per_day": 697.3479452054795,
+          "sd": 15.634107100571956,
+          "min": 498,
+          "max": 701,
+          "cv": 0.02241937788454404,
+          "mar_jun_mean_per_day": 697.327868852459
+        },
+        {
+          "year": 2019,
+          "mean_per_day": 499.02465753424656,
+          "sd": 1.0828052727838913,
+          "min": 495,
+          "max": 500,
+          "cv": 0.0021698432260525754,
+          "mar_jun_mean_per_day": 499.3606557377049
+        },
+        {
+          "year": 2020,
+          "mean_per_day": 499.0,
+          "sd": 1.287423226268618,
+          "min": 492,
+          "max": 500,
+          "cv": 0.0025800064654681724,
+          "mar_jun_mean_per_day": 498.92622950819674
+        }
+      ],
+      "interpretation": "If daily headline volume barely varies within a year (low CV), the archive behaves like a roughly fixed-size daily feed, so one topic gaining share must mechanically reduce others. Read displacement as relative reallocation within a near-constant volume, not necessarily as editorial space being freed or taken."
+    },
+    "space_accounting_vs_2019": {
+      "covid_headlines_per_day_gain": 106.24590163934427,
+      "tracked_topic_change_per_day": {
+        "air_pollution": -0.30327868852459017,
+        "water_crisis": -1.80327868852459,
+        "farmer_distress": -0.1967213114754099,
+        "cricket": -7.172131147540984,
+        "bollywood": -6.90983606557377
+      },
+      "tracked_topics_total_change_per_day": -16.385245901639344,
+      "note": "tracked topics are only five; tags can overlap, so the sum is approximate. The rest of the change came from untracked news."
     },
     "zscores": [
       {
@@ -907,6 +1387,7 @@
         "flag": "below"
       }
     ],
+    "zscores_note": "z uses only 5 historical values per month; treat |z| as a rough flag, especially when the historical SD is tiny",
     "topcat_rates": [
       {
         "top_cat": "city",
@@ -986,20 +1467,20 @@
       "results": {
         "Delhi": {
           "actual": 16.0,
-          "expected": 13.588955492702278,
-          "ratio_actual_over_expected": 1.177426771954072,
+          "expected": 13.081234524453917,
+          "ratio_actual_over_expected": 1.223126148383761,
           "ratio_ci95_poisson_actual_only": [
-            0.6730011337922844,
-            1.912067311686661
+            0.6991222760011867,
+            1.9862802359355762
           ]
         },
         "Other city desks": {
-          "actual": 50.0,
-          "expected": 49.90956184719323,
-          "ratio_actual_over_expected": 1.0018120406082438,
+          "actual": 46.0,
+          "expected": 43.12480030554834,
+          "ratio_actual_over_expected": 1.066671605991918,
           "ratio_ci95_poisson_actual_only": [
-            0.7435642062153042,
-            1.3207642829275588
+            0.780937677864191,
+            1.4227904425262203
           ]
         }
       },

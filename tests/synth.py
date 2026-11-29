@@ -6,6 +6,7 @@ import pandas as pd
 # city: (slug or None, mean AQI level, pollution-coverage base rate, AQI exponent)
 CITIES = {
     "Delhi": ("delhi", 220, 0.040, 1.0),
+    "Ahmedabad": ("ahmedabad", 700, 0.012, 1.0),   # implausible AQI (mostly >500): must be excluded
     "Mumbai": ("mumbai", 110, 0.012, 1.0),
     "Patna": ("patna", 190, 0.012, 1.0),
     "Lucknow": ("lucknow", 200, 0.012, 1.0),
