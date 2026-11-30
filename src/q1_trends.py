@@ -25,7 +25,7 @@ log = logging.getLogger(__name__)
 SRC = "Source: Times of India headlines (Harvard Dataverse, doi 10.7910/DVN/DPQMQH)"
 TOPICS = ["air_pollution", "water_crisis", "farmer_distress", "cricket", "bollywood"]
 ISSUES = ["air_pollution", "water_crisis", "farmer_distress"]
-ROBUST = ["air_pollution_strict", "water_broad", "farmer_broad"]   # stricter / looser tag definitions
+ROBUST = ["air_pollution_strict", "pollution_broad", "water_broad", "farmer_broad"]   # stricter / looser tag definitions
 LAST_FULL_YEAR = 2019
 
 

@@ -1,0 +1,351 @@
+id,topic,stratum,stratum_size,date,category,headline,label
+1,air_pollution,explicit,2850,2016-12-11,city.delhi,mit scientist will fire jet engine to fight smog,1
+2,air_pollution,explicit,2850,2017-11-13,city.delhi,air quality worsens in delhi; decision on odd-even expected today,1
+3,air_pollution,explicit,2850,2017-08-02,home.environment.pollution,health cost of air pollution 8 times spent on fuel subsidies in india report,1
+4,air_pollution,explicit,2850,2013-03-06,city.delhi,toxic air hurting kids' lungs; heart & mind,1
+5,air_pollution,explicit,2850,2019-03-25,city.nagpur,this poll season; parties need to wake up to air pollution,1
+6,air_pollution,explicit,2850,2020-02-12,city.delhi,delhi election: air pollution; sanitation and transport on government agenda,1
+7,air_pollution,explicit,2850,2018-09-09,city.noida,up government has failed to take steps to reduce air pollution: epca chairman,1
+8,air_pollution,explicit,2850,2018-11-10,city.delhi,delhi air pollution: task force to decide if tougher steps needed,1
+9,air_pollution,explicit,2850,2016-03-10,entertainment.events.delhi,bollywood night at odd even bar & lounge in delhi,0
+10,air_pollution,explicit,2850,2017-07-26,city.delhi,full ban on stubble burning hard,1
+11,air_pollution,explicit,2850,2016-11-02,city.kolkata,festivals over; but no breather from toxic air,1
+12,air_pollution,explicit,2850,2018-11-02,city.patna,patna chokes as air quality continues to deteriorate,1
+13,air_pollution,explicit,2850,2017-02-21,city.indore,pithampur to get 3rd air pollution monitor,1
+14,air_pollution,explicit,2850,2012-10-10,city.jaipur,report raises alarm over jaipur's air quality,1
+15,air_pollution,explicit,2850,2019-03-11,city.delhi,delhi's air quality moderate; may improve further; rain likely,1
+16,air_pollution,explicit,2850,2017-11-15,city.delhi,no odd-even soon as ngt stays firm on not allowing exemptions,1
+17,air_pollution,explicit,2850,2017-11-10,city.chennai,air pollution worries chennai; but grasp of subject poor: survey,1
+18,air_pollution,explicit,2850,2019-01-09,city.delhi,aqi slightly better; but still very poor,1
+19,air_pollution,explicit,2850,2015-12-09,life-style.health-fitness.health-news,forget visibility; air pollution taking toll on your vision,1
+20,air_pollution,explicit,2850,2019-10-21,city.lucknow,at 272 aqi; lucknow fourth most polluted in country,1
+21,air_pollution,explicit,2850,2017-12-12,city.delhi,light december rains give delhi a breather; air quality improves,1
+22,air_pollution,explicit,2850,2019-09-28,city.ludhiana,stubble burning back in focus 215 cases reported in one week,1
+23,air_pollution,explicit,2850,2015-06-02,home.environment.pollution,air pollution is world's top environmental health risk; who says,1
+24,air_pollution,explicit,2850,2018-11-06,home.education,indian students win us award for developing innovative app to check air quality index levels,1
+25,air_pollution,explicit,2850,2019-11-05,city.chennai,delhi smog: airports yet to be linked to communicate delays and congestion,1
+26,air_pollution,explicit,2850,2019-11-06,city.delhi,delhi odd-even scheme: cab drivers plan stir on november 11,1
+27,air_pollution,explicit,2850,2017-03-31,city.lucknow,fight air pollution with nbri app,1
+28,air_pollution,explicit,2850,2013-05-14,city.delhi,neighbouring states of delhi rapped for smog,1
+29,air_pollution,explicit,2850,2019-10-29,city.kolkata,kolkata: doctors warn of smog impact on health,1
+30,air_pollution,explicit,2850,2019-11-17,city.noida,noida air pollution: farmer held for stubble burning; 14 more booked,1
+31,air_pollution,explicit,2850,2018-07-25,city.patna,waterways best option to reduce air pollution,1
+32,air_pollution,explicit,2850,2018-09-30,city.chandigarh,punjab to appoint 8;000 nodal officers to check stubble burning,1
+33,air_pollution,explicit,2850,2018-11-29,city.delhi,air quality remains very poor despite slight relief,1
+34,air_pollution,explicit,2850,2017-08-23,city.chandigarh,clarify stand on stubble burning: ngt to punjab government,1
+35,air_pollution,explicit,2850,2020-01-15,city.visakhapatnam,city chokes as bhogi raises levels of particulate matter,1
+36,air_pollution,explicit,2850,2018-11-15,city.ludhiana,punjab fails to stem stubble burning,1
+37,air_pollution,explicit,2850,2012-02-21,life-style.health-fitness.health-news,air pollution: impact on heart health,1
+38,air_pollution,explicit,2850,2018-12-31,city.gurgaon,air quality 'severe'; cpcb vigil on cracker bursting on new year eve,1
+39,air_pollution,explicit,2850,2017-06-08,business.international-business,peru relaxes air quality standards to help mining industry,1
+40,air_pollution,explicit,2850,2019-11-01,city.amritsar,end stubble burning; urge billboards; flex banners in punjab,1
+41,air_pollution,explicit,2850,2017-12-02,city.delhi,anand vihar most polluted with 400 aqi,1
+42,air_pollution,explicit,2850,2016-01-03,city.delhi,hefty fines keep compliance high during odd-even scheme,1
+43,air_pollution,explicit,2850,2013-02-08,world.china,as smog chokes china; oil giants face public fury,1
+44,air_pollution,explicit,2850,2019-03-04,citizen.stories,mindless garbage burning causing air pollution,1
+45,air_pollution,explicit,2850,2019-01-22,citizen.stories,air pollution by ghmc,1
+46,air_pollution,explicit,2850,2015-11-07,city.delhi,cpcb control room to check air quality,1
+47,air_pollution,explicit,2850,2016-11-07,city.delhi,sole hope: smog will be gone with the wind,1
+48,air_pollution,explicit,2850,2014-10-24,city.delhi,air quality deteriorates alarmingly in delhi after diwali,1
+49,air_pollution,explicit,2850,2013-06-06,city.coimbatore,tn pollution control board to strictly monitor air pollution levels in thadagam,1
+50,air_pollution,explicit,2850,2019-10-16,city.delhi,odd-even: 2-wheelers set to be exempted; fine doubled,1
+51,air_pollution,context,560,2016-12-22,city.gurgaon,dust pollution norm violators cough up rs 1.15 crore this year,1
+52,air_pollution,context,560,2016-04-27,india,delhi breath analyzer: pollution levels rise in most parts of delhi,1
+53,air_pollution,context,560,2018-11-02,city.delhi,40 lakh vehicles de-registered over pollution; delhi govt tells sc,1
+54,air_pollution,context,560,2019-01-16,city.patna,govt hikes vehicle pollution test fee; oks 1992 medical posts,1
+55,air_pollution,context,560,2017-11-15,city.lucknow,government vehicles to get pollution level checked; not to ply sans certificate,1
+56,air_pollution,context,560,2016-01-17,city.bhubaneswar,last rites smoke killing anti-pollution efforts,1
+57,air_pollution,context,560,2015-04-07,city.nagpur,chandrapur disappears in haze of pollution,1
+58,air_pollution,context,560,2015-11-09,city.mumbai,city braces for breathing woes due to cracker pollution,1
+59,air_pollution,context,560,2020-02-27,city.indore,air in indore cleaner than a year ago as pollutants down by 5%,1
+60,air_pollution,context,560,2016-02-17,home.environment.pollution,isro orbiter to scan india's air for pollutants,1
+61,air_pollution,context,560,2018-09-15,city.faridabad,how shrinking aravalis opened giant gateway for dust pollution in delhi-ncr,1
+62,air_pollution,context,560,2001-11-14,city.pune,primarily seeking refuge from dust and pollution!,1
+63,air_pollution,context,560,2016-12-21,city.hyderabad,no respite from bad roads and dust pollution for jiyaguda traders,1
+64,air_pollution,context,560,2018-08-14,india,colour-code stickers for vehicles to curb pollution,1
+65,air_pollution,context,560,2018-08-13,city.bengaluru,bengaluru: road dust causes most pollution,1
+66,air_pollution,context,560,2020-06-25,city.delhi,three air corridors spiking delhi's pollution: study,1
+67,air_pollution,context,560,2017-10-20,city.pune,pollution soars much before firecrackers steal the show,1
+68,air_pollution,context,560,2009-12-18,city.kanpur,more personal vehicles; high risk of pollution,1
+69,air_pollution,context,560,2016-06-23,city.raipur,pollution woes: chhatisgarh to ban old heavy vehicles,1
+70,air_pollution,context,560,2017-10-19,city.noida,pre-diwali pollution soars to 'severe' range in ghaziabad,1
+71,air_pollution,context,560,2017-09-13,city.delhi,supreme court lifts ncr cracker ban; wants graded approach to pollution,1
+72,air_pollution,context,560,2018-10-08,city.delhi,delhi unfit vehicles face heat in war on winter pollution,1
+73,air_pollution,context,560,2016-11-28,city.ahmedabad,city smells like toxic spirit; pollution scan reveals,1
+74,air_pollution,context,560,2014-08-29,city.ahmedabad,more vehicles; more pollution,1
+75,air_pollution,context,560,2003-06-22,city.ahmedabad,a'bad headed the delhi way in vehicle pollution,1
+76,air_pollution,context,560,2011-10-29,city.jaipur,asthma attacks as pollution rises,1
+77,air_pollution,context,560,2020-02-14,city.goa,no permits to move ore until air check stations are ready pollution control board,1
+78,air_pollution,context,560,2018-12-04,city.kolkata,breathing; in a time of pollution,1
+79,air_pollution,context,560,2018-10-10,citizen.stories,pollution early morning/is it haze or pollution,1
+80,air_pollution,context,560,2011-10-26,city.delhi,chinese crackers up pollution levels,1
+81,air_pollution,context,560,2016-11-28,city.gurgaon,pollution board panel to curb waste-burning,1
+82,air_pollution,context,560,2013-10-29,home.environment.pollution,this diwali; weather to ease pollution burden,1
+83,air_pollution,context,560,2017-12-04,city.bengaluru,city bats for clean air; joins global initiative to monitor pollution levels,1
+84,air_pollution,context,560,2009-05-13,city.chennai,hc directs pollution board to give report on waste burning,1
+85,air_pollution,context,560,2018-11-07,city.mumbai,festive cheer is in the air; so is pollution: no breathing easy for mumbai till friday,1
+86,air_pollution,context,560,2016-04-19,india,delhi breath analyzer: pollutant levels significantly high across delhi,1
+87,air_pollution,context,560,2016-10-28,city.gurgaon,pollution jumps up even before diwali fireworks,1
+88,air_pollution,context,560,2018-11-23,city.kanpur,pollution level decreases but air remains 'very poor',1
+89,air_pollution,context,560,2003-01-17,unknown,pollution monitors gathering dust,0
+90,air_pollution,context,560,2016-12-27,city.gurgaon,monday breaks haze spell but pollution remains high,1
+91,air_pollution,context,560,2011-02-22,city.chennai,pollutants in air can cause diabetes too,1
+92,air_pollution,context,560,2017-10-21,city.hyderabad,pollution bomb ticks in toxic blanket,1
+93,air_pollution,context,560,2018-10-07,city.gurgaon,gurugram: dust from gulf feeds pollution cloud,1
+94,air_pollution,context,560,2017-01-26,city.hyderabad,no infrastructure to check pollution levels of vehicles,1
+95,air_pollution,context,560,2013-12-12,home.environment.pollution,breathless? blame it on temperature; trapped pollutants,1
+96,air_pollution,context,560,2020-04-07,city.faridabad,delhi: within 2 hours; crackers doubled pollution levels,1
+97,air_pollution,context,560,2014-11-04,city.delhi,can't check pollution papers of all vehicles: pump dealers,1
+98,air_pollution,context,560,2016-11-11,city.kolkata,traffic cops crack whip on vehicular pollution,1
+99,air_pollution,context,560,2019-11-14,city.delhi,delhi pollution: share of farm fires in bad air may fall to 13%,1
+100,air_pollution,context,560,2012-11-22,city.kolkata,kolkata chokes as vehicles duck pollution test,1
+101,air_pollution,broad_only,3373,2017-12-07,home.environment.pollution,resolutions passed at un environment assembly to make the world pollution free,0
+102,air_pollution,broad_only,3373,2011-04-13,city.allahabad,install canopy around generator to avoid pollution: uppcb,0
+103,air_pollution,broad_only,3373,2015-02-04,city.kanpur,pollution; changing lifestyle trigger cancer,0
+104,air_pollution,broad_only,3373,2018-03-17,city.gurgaon,haryana pollution board seeks public views on bandhwari,0
+105,air_pollution,broad_only,3373,2010-07-25,city.kanpur,pollution display board to be removed,0
+106,air_pollution,broad_only,3373,2019-11-18,city.bareilly,adminstration launches crackdown on sources of pollution in west up; slaps rs 8 lakh fine,0
+107,air_pollution,broad_only,3373,2017-05-31,city.noida,get green nod for facility expansion; pollution control board tells samsung,0
+108,air_pollution,broad_only,3373,2015-02-20,city.chennai,pollution charge has hurt our reputation,0
+109,air_pollution,broad_only,3373,2017-01-17,city.chennai,tamil nadu transport corporation drivers to be trained to save fuel; curb pollution,1
+110,air_pollution,broad_only,3373,2017-10-21,india,india saw 2.5 million deaths due to pollution in 2015: study,0
+111,air_pollution,broad_only,3373,2017-11-18,city.delhi,diplomats seek action from government to check pollution,1
+112,air_pollution,broad_only,3373,2016-09-01,city.trichy,tamil nadu pollution control board marks 18 spots for idol immersion,0
+113,air_pollution,broad_only,3373,2012-07-07,city.vadodara,gujarat pollution control board notice to vmc hotmix plant,0
+114,air_pollution,broad_only,3373,2015-10-17,home.environment.pollution,gurgaon's fire tenders get past pollution hurdle,1
+115,air_pollution,broad_only,3373,2014-08-15,city.goa,goa takes first step to contain tar ball pollution,0
+116,air_pollution,broad_only,3373,2019-05-26,city.goa,pollution board told to assess the tar & khandepar,0
+117,air_pollution,broad_only,3373,2013-01-25,city.hyderabad,govt told to set up appellate authority on pollution,0
+118,air_pollution,broad_only,3373,2013-02-10,home.environment.pollution,punjab cm urges hooda to check discharge of pollutants into ghaggar river,0
+119,air_pollution,broad_only,3373,2002-01-09,city.hyderabad,segregate garbage at source: pollution control board,0
+120,air_pollution,broad_only,3373,2019-11-08,city.kolkata,factory shut after pollution protest at hooghly's haripal,0
+121,air_pollution,broad_only,3373,2018-01-09,citizen.stories,causing traffic problems and pollution,0
+122,air_pollution,broad_only,3373,2017-11-10,city.delhi,water roads; consider cloud seeding to bring down pollution: hc,1
+123,air_pollution,broad_only,3373,2018-04-26,india,thermal plant pollution to be controlled by 2022: govt to sc,1
+124,air_pollution,broad_only,3373,2017-12-08,city.hyderabad,ges sheen fades; pollution back to haunt katora houz,0
+125,air_pollution,broad_only,3373,2017-02-01,city.delhi,low pollution led to warmer january in delhi?,1
+126,air_pollution,broad_only,3373,2019-05-28,city.goa,over 350 clinics; hospitals without pollution board nod may face closure,0
+127,air_pollution,broad_only,3373,2013-05-16,city.nagpur,steps to control discharge of pollutants into pili,0
+128,air_pollution,broad_only,3373,2017-04-20,city.kochi,pollution control board notice to industries on etp,0
+129,air_pollution,broad_only,3373,2012-08-29,city.kolkata,rain no cure for pollution this season,1
+130,air_pollution,broad_only,3373,2003-11-01,city.chandigarh,cong behind political pollution: bjp chief,0
+131,air_pollution,broad_only,3373,2018-03-10,city.pune,pollution in march spikes after winter-like wind lull,1
+132,air_pollution,broad_only,3373,2005-12-14,city.hyderabad,state goes bihar way in pollution; may get sc rap,0
+133,air_pollution,broad_only,3373,2006-05-27,city.ahmedabad,gsrtc tackles pollution by splitting a'bad bus depot!,1
+134,air_pollution,broad_only,3373,2018-12-05,citizen.stories,pollution level at its worst in goregaon,1
+135,air_pollution,broad_only,3373,2015-05-06,city.mumbai,'70% of best's diesel buses don't meet pollution norms',1
+136,air_pollution,broad_only,3373,2012-07-19,city.nagpur,pil filed against sunflag over pollution,0
+137,air_pollution,broad_only,3373,2009-05-08,city.mumbai,good roads; okay power but pollution a concern,0
+138,air_pollution,broad_only,3373,2016-02-13,city.mumbai,pollutants fall to 'moderate' level in city,1
+139,air_pollution,broad_only,3373,2009-01-29,city.hyderabad,officials sleep as pollution sinks patancheru greens to step up anti-pollution drive,0
+140,air_pollution,broad_only,3373,2012-08-07,city.hyderabad,notices to centre; state government on pollution,0
+141,air_pollution,broad_only,3373,2015-10-07,city.delhi,trucks entering city to pay pollution fee,1
+142,air_pollution,broad_only,3373,2018-08-18,city.hyderabad,cheruvus emit septic odour; get stagnated tag by pollution board,0
+143,air_pollution,broad_only,3373,2015-03-25,city.visakhapatnam,rolling task force to replace andhra pradesh pollution control board's zonal task force?,0
+144,air_pollution,broad_only,3373,2016-07-10,city.gurgaon,pollution check with plant for debris,0
+145,air_pollution,broad_only,3373,2018-06-01,city.noida,noida seeks rs 433 crore from centre for infra upgrade to curb pollution,0
+146,air_pollution,broad_only,3373,2004-03-04,city.chandigarh,environmental pollution genetic risk for all,0
+147,air_pollution,broad_only,3373,2015-03-28,city.kolhapur,hc catches pollution board offguard on member hiring,0
+148,air_pollution,broad_only,3373,2018-03-09,city.rajkot,dead fish in lakhota lake raises pollution concerns,0
+149,air_pollution,broad_only,3373,2013-10-09,city.pune,fences; 'nirmalya' containers put up to curb pollution,0
+150,air_pollution,broad_only,3373,2014-11-16,city.bhubaneswar,baliyatra pollution irks locals,0
+151,water_crisis,all,6810,2018-08-17,city.gurgaon,water crisis in 3 gurgaon sectors; residents blame mcg apathy,1
+152,water_crisis,all,6810,2002-05-20,city.delhi,water crisis in sadiq nagar,1
+153,water_crisis,all,6810,2016-09-13,city.bengaluru,state's sugarcane cultivation drops due to drought,1
+154,water_crisis,all,6810,2009-10-22,city.goa,i'll solve mapusa's water woes within a month: min,1
+155,water_crisis,all,6810,2003-04-25,city.hyderabad,liquor slakes thirst of drought-hit ap,1
+156,water_crisis,all,6810,2016-07-17,city.pune,rain not enough to end drought,1
+157,water_crisis,all,6810,2018-01-07,city.chennai,water woes take centre stage in new play,1
+158,water_crisis,all,6810,2019-04-18,city.mumbai,business down 50% in drought-hit marathwada village market,1
+159,water_crisis,all,6810,2016-03-11,city.ranchi,parched ghatsila panchayat waits for rain relief,1
+160,water_crisis,all,6810,2009-08-24,city.varanasi,health admn to ensure survival in drought,1
+161,water_crisis,all,6810,2011-04-11,city.bengaluru,south bangalore caught in throes of water woes,1
+162,water_crisis,all,6810,2001-09-12,city.bengaluru,drought relief panels a hindrance,1
+163,water_crisis,all,6810,2011-11-18,city.guwahati,city to be hit by drinking water crisis this winter,1
+164,water_crisis,all,6810,2009-06-27,city.allahabad,water table recedes at au,1
+165,water_crisis,all,6810,2012-06-04,city.delhi,delhi's water woes: sheila dikshit to meet bhupinder singh hooda on june 9,1
+166,water_crisis,all,6810,2019-12-22,city.hyderabad,resolve water crisis by december 31: sangareddy mla,1
+167,water_crisis,all,6810,2013-05-08,city.chennai,drought-hit farmers ask central team to waive loans,1
+168,water_crisis,all,6810,2012-04-07,city.pune,kalmadi targets deputy chief minister over water crisis,1
+169,water_crisis,all,6810,2002-08-09,city.hyderabad,severe drought in west krishna region,1
+170,water_crisis,all,6810,2017-04-21,city.bengaluru,water scarcity; heat send vegetable prices soaring,1
+171,water_crisis,all,6810,2019-04-14,sports.cricket.ipl,kxip vs rcb: virat kohli; ab de villiers get going as rcb break drought,0
+172,water_crisis,all,6810,2009-09-08,city.bhubaneswar,drought fear haunts 4 orissa districts,1
+173,water_crisis,all,6810,2014-09-03,city.rajkot,river interlinking makes ugamedi village drought-proof,1
+174,water_crisis,all,6810,2003-08-17,city.lucknow,city suffers water crisis,1
+175,water_crisis,all,6810,2014-11-26,city.aurangabad,sena to call governor to drought-hit marathwada,1
+176,water_crisis,all,6810,2016-05-28,city.mangaluru,mangaluru mayor thanks residents; stakeholders for managing water scarcity,1
+177,water_crisis,all,6810,2019-05-25,city.indore,get ready to face water shortage next week,1
+178,water_crisis,all,6810,2009-02-07,city.lucknow,scheme underway to treat drought-prone land,1
+179,water_crisis,all,6810,2004-04-19,city.lucknow,cries of parched throats go unheard,1
+180,water_crisis,all,6810,2009-10-25,city.hyderabad,chittoor faces acute drought,1
+181,water_crisis,all,6810,2011-09-01,city.mumbai,'chabiwalla' mafia behind mumbai's dry taps,1
+182,water_crisis,all,6810,2016-12-24,city.madurai,as monsoon plays truant; kodaikanal reels under acute water scarcity,1
+183,water_crisis,all,6810,2013-03-11,city.mysuru,drought-hit elephants shifted to deep forests,1
+184,water_crisis,all,6810,2012-07-16,city.coimbatore,acute water shortage in anbu nagar,1
+185,water_crisis,all,6810,2017-07-14,city.trichy,protest against drinking water shortage; diversion,1
+186,water_crisis,all,6810,2018-09-22,city.agra,90 mld water treatment plant stops working; city to suffer water scarcity for 45 days,1
+187,water_crisis,all,6810,2012-11-16,sports.icc-world-cup-2015,change in approach helped virender sehwag end run drought,0
+188,water_crisis,all,6810,2020-01-19,city.kolhapur,kolhapur: a & b wards; suburbs to face water cuts from monday,0
+189,water_crisis,all,6810,2014-12-10,city.nagpur,rupees 2 thousand crore package for drought-hit farmers; says sena minister,1
+190,water_crisis,all,6810,2016-09-22,entertainment.hindi.bollywood,after its international stint; 'parched' set to release in india,0
+191,water_crisis,all,6810,2018-08-19,city.hyderabad,no water shortage in hyderabad till next summer as nagarjunasagar brims over,1
+192,water_crisis,all,6810,2012-06-27,unknown,water crisis hits alandur residents,1
+193,water_crisis,all,6810,2009-08-17,city.delhi,man kills wife after tiff over water problem,0
+194,water_crisis,all,6810,2014-05-24,india,centre plans to tackle drought,1
+195,water_crisis,all,6810,2016-11-08,city.mumbai,gloom in farms in spite of good rain as drought effect of last 2 years drags on,1
+196,water_crisis,all,6810,2019-05-23,city.salem,drought forces farmers to sell coconut trees for rs 100,1
+197,water_crisis,all,6810,2015-11-14,city.mangaluru,kids diwali gift to parched village; a well,1
+198,water_crisis,all,6810,2016-03-24,city.bhopal,severe water crisis stares mp,1
+199,water_crisis,all,6810,2015-10-03,india,302 of 614 districts reeling under drought; highest since 2009,1
+200,water_crisis,all,6810,2018-10-31,city.pune,politicians use water crisis to score points before polls,1
+201,water_crisis,all,6810,2013-06-09,city.allahabad,sangam city faces major water crisis,1
+202,water_crisis,all,6810,2018-09-04,city.delhi,parched: parts of vasant kunj without water for 5 days,1
+203,water_crisis,all,6810,2018-08-31,city.pune,how some thousand splendid solar lamps lit up homes in drought zone,0
+204,water_crisis,all,6810,2018-11-24,city.bengaluru,panels to oversee drought-relief measures,1
+205,water_crisis,all,6810,2011-11-22,city.pune,water cut in parts of city on thursday,0
+206,water_crisis,all,6810,2011-01-05,city.pune,water cuts in parts of city today,0
+207,water_crisis,all,6810,2005-05-22,city.ahmedabad,tankas help gujarat tide over water woes,1
+208,water_crisis,all,6810,2016-09-13,city.bengaluru,cauvery row: cauvery's birthplace; kodagu; stares at drought,1
+209,water_crisis,all,6810,2017-06-06,city.delhi,malviya nagar reels under water woes,1
+210,water_crisis,all,6810,2012-07-27,city.hubballi,drought: congress holds protest in gadag,1
+211,water_crisis,all,6810,2012-06-28,city.mumbai,10% water cut from july 1 if rain stays away,1
+212,water_crisis,all,6810,2014-08-03,city.ranchi,drought-prone palamu seeks state aid,1
+213,water_crisis,all,6810,2018-06-12,city.hyderabad,rain fails to cheer; water table sinks in some areas,1
+214,water_crisis,all,6810,2004-03-24,city.thiruvananthapuram,rs 100 crore set aside for drought relief,1
+215,water_crisis,all,6810,2014-07-16,city.nashik,water woes set to mount,1
+216,water_crisis,all,6810,2003-06-10,city.bengaluru,use biotechnology to develop drought resistant crops: expert,0
+217,water_crisis,all,6810,2001-08-11,city.bengaluru,anant lashes out at delay over drought relief,1
+218,water_crisis,all,6810,2010-04-15,city.kanpur,water woes deepen with dry handpumps,1
+219,water_crisis,all,6810,2010-07-18,city.pune,from july 23; 50% water cut likely,1
+220,water_crisis,all,6810,2013-03-11,city.aurangabad,enough funds to tackle drought in marathwada: ashok chavan,1
+221,water_crisis,all,6810,2003-01-26,unknown,city water crisis may get worse: madhu,1
+222,water_crisis,all,6810,2016-04-03,city.goa,mormugao's water woes continue,1
+223,water_crisis,all,6810,2009-02-06,city.hubballi,zilla panchayat to urge govt to solve water crisis,1
+224,water_crisis,all,6810,2015-12-21,city.nashik,rural areas will require 268 water tankers a day by june,1
+225,water_crisis,all,6810,2019-07-09,city.bengaluru,political crisis casts shadow over cloud seeding; drought-relief plans,1
+226,water_crisis,all,6810,2007-08-29,city.nagpur,water crisis to be over by next summer,1
+227,water_crisis,all,6810,2001-09-14,city.bengaluru,chitradurga seeks funds for drought relief works,1
+228,water_crisis,all,6810,2017-09-02,city.goa,margao locals gherao officials over constant water woes,1
+229,water_crisis,all,6810,2019-05-03,city.goa,villagers pour out water woes to canacona mla,1
+230,water_crisis,all,6810,2011-05-30,city.allahabad,residents protest against water crisis,1
+231,water_crisis,all,6810,2003-02-16,city.pune,1;325 villages in pune division face drought,1
+232,water_crisis,all,6810,2011-05-25,city.nagpur,north nagpur areas parched due to tankers' strike,1
+233,water_crisis,all,6810,2002-02-24,city.hyderabad,350 villages in guntur district face water scarcity,1
+234,water_crisis,all,6810,2011-10-19,city.nagpur,no relief to citizens from water crisis in east; north nagpur,1
+235,water_crisis,all,6810,2011-12-17,sports.more-sports.others,will sait's indian classic drought end?,0
+236,water_crisis,all,6810,2002-05-20,city.ahmedabad,'narmada' water to solve rajkot's water woes: bjp,1
+237,water_crisis,all,6810,2003-06-22,city.bengaluru,parched ulsoor lake springs back to life,0
+238,water_crisis,all,6810,2011-02-02,city.kolkata,new pipeline to end water woes by december,1
+239,water_crisis,all,6810,2001-07-29,city.bengaluru,gulbarga braces up to tackle drought,1
+240,water_crisis,all,6810,2003-04-29,city.lucknow,localities reel under water shortage,1
+241,water_crisis,all,6810,2019-06-17,india,take up joblessness; drought in lok sabha,1
+242,water_crisis,all,6810,2006-01-24,city.hyderabad,krishna to quench thirst of more parched areas,1
+243,water_crisis,all,6810,2014-04-30,sports.icc-world-cup-2015,mumbai indians look to end desert drought,0
+244,water_crisis,all,6810,2018-09-29,city.mumbai,water shortage in andheri as pipe work goes awry,1
+245,water_crisis,all,6810,2016-05-31,city.kolhapur,decline in dam levels to hit water supply,1
+246,water_crisis,all,6810,2016-03-27,india,water crisis in marathwada worsens as 7 dams dry up,1
+247,water_crisis,all,6810,2015-09-11,city.surat,surat to face first water cut in a decade,1
+248,water_crisis,all,6810,2002-04-14,city.ahmedabad,vadodara facing severe water crisis,1
+249,water_crisis,all,6810,2019-07-16,city.mumbai,thane water table thrice as low as mumbai,1
+250,water_crisis,all,6810,2016-06-04,city.kolhapur,centre to get surplus rice; wheat for drought-hit states,1
+251,farmer_distress,all,2644,2019-09-25,city.nagpur,over 40% farmer suicides in last 5 years; yet it's not a poll issue,1
+252,farmer_distress,all,2644,2009-06-09,city.chandigarh,farmers protest not being heard by gmada,0
+253,farmer_distress,all,2644,2016-11-24,city.nagpur,agrarian crisis has roots in many factors: expert,1
+254,farmer_distress,all,2644,2020-02-01,city.nagpur,implementation of zero budget farming can ease farm distress,1
+255,farmer_distress,all,2644,2018-11-28,city.chandigarh,cycle valley: farmers protest over land; detained,0
+256,farmer_distress,all,2644,2008-07-11,city.patna,loan waiver for weavers sought,0
+257,farmer_distress,all,2644,2010-12-26,city.hyderabad,cm urges opp not to politicise farmer suicides,1
+258,farmer_distress,all,2644,2008-09-09,city.pune,debt-ridden farmer ends life in nashik,1
+259,farmer_distress,all,2644,2017-07-10,city.bengaluru,bhagyas to be cut to cover loan waiver,1
+260,farmer_distress,all,2644,2014-11-26,city.kolhapur,central team to review crop loss in state soon: fadnavis,1
+261,farmer_distress,all,2644,2004-07-13,city.thiruvananthapuram,oppn walkout over farmers' suicides,1
+262,farmer_distress,all,2644,2019-05-02,elections.lok-sabha-elections-2019.rajasthan.news,congress fulfilled promises on farm loan waiver: sachin pilot,1
+263,farmer_distress,all,2644,2017-04-14,city.chandigarh,bigger than up farm loan waiver in 3 months: finance minister,1
+264,farmer_distress,all,2644,2011-05-31,city.kolkata,debt-ridden farmer commits suicide,1
+265,farmer_distress,all,2644,2018-08-03,city.rajkot,crop failure fears drives farmer to suicide,1
+266,farmer_distress,all,2644,2019-02-24,city.udaipur,debt-ridden farmer hangs self in well,1
+267,farmer_distress,all,2644,2018-12-20,city.bengaluru,chief minister hd kumaraswamy and bjp clash over loan waiver,1
+268,farmer_distress,all,2644,2015-12-04,city.nagpur,farmers' suicide toll drops below 100 in november,1
+269,farmer_distress,all,2644,2019-04-06,city.jaipur,weather report forged to show opium crop damage: acb probe,0
+270,farmer_distress,all,2644,2020-02-28,city.pune,1.4 lakh beneficiaries to receive loan waiver amount by may,1
+271,farmer_distress,all,2644,2018-02-09,city.jaipur,congress walks out as question on farm loans gets postponed,1
+272,farmer_distress,all,2644,2012-12-27,business.india-business,govt hikes wheat msp by 65 a quintal,1
+273,farmer_distress,all,2644,2015-06-25,city.nagpur,no loan waiver; no session: cong,1
+274,farmer_distress,all,2644,2018-12-02,elections.assembly-elections.telangana,telangana assembly elections 2018: kcr failed to give 2bhk & msp; says raman singh,0
+275,farmer_distress,all,2644,2017-12-06,city.rajkot,rahul promises loan waiver for poor farmers,1
+276,farmer_distress,all,2644,2014-09-18,city.hyderabad,undivided ap witnessed 2014 farmer suicides last year,1
+277,farmer_distress,all,2644,2015-08-22,india,review policy to end suicides by farmers; says sc,1
+278,farmer_distress,all,2644,2017-01-03,city.puducherry,54-year-old farmer dies of cardiac arrest; kin blame crop failure,1
+279,farmer_distress,all,2644,2017-04-11,india,loan waivers will not help marginal farmers,1
+280,farmer_distress,all,2644,2018-02-02,business.india-business,budget 2018: assured msp does not help agri price discovery,1
+281,farmer_distress,all,2644,2019-07-02,city.jaipur,ganganagar farmer suicide: people demand ex-gratia of rs 20 lakh for kin,1
+282,farmer_distress,all,2644,2015-05-05,india,crop failure drives two mp farmers to suicide,1
+283,farmer_distress,all,2644,2009-01-13,city.hubballi,growers; federation worried over crop failure,1
+284,farmer_distress,all,2644,2015-04-22,india,congress accuses centre of 'misleading' nation on crop losses,1
+285,farmer_distress,all,2644,2016-09-19,city.trichy,farmers receive loan waiver certificates,1
+286,farmer_distress,all,2644,2019-09-20,city.bhopal,apologise for farm loan waiver delay: digvijaya singh's brother asks rahul gandhi,1
+287,farmer_distress,all,2644,2014-03-05,city.aurangabad,govt to compensate for crop losses: minister,1
+288,farmer_distress,all,2644,2019-03-11,city.aurangabad,farmer distress; drought to test bjp-shiv sena combine,1
+289,farmer_distress,all,2644,2016-06-07,city.hyderabad,tjac joins farmers' protest against land acquisition,0
+290,farmer_distress,all,2644,2017-07-17,city.chandigarh,capt has betrayed farmers on loan waiver: bjp,1
+291,farmer_distress,all,2644,2017-01-05,city.hyderabad,322 per cent rise in farmer suicide cases in andhra pradesh,1
+292,farmer_distress,all,2644,2004-07-15,city.thiruvananthapuram,farmers' suicide issue rattles kerala assembly,1
+293,farmer_distress,all,2644,2011-10-15,city.indore,debt-ridden farmer jumps to death,1
+294,farmer_distress,all,2644,2013-10-24,city.delhi,crop loss or hoarding peeling onion crisis not easy,0
+295,farmer_distress,all,2644,2019-07-16,city.mumbai,29 lakh farmers in maharashtra still waiting for loan waiver,1
+296,farmer_distress,all,2644,2016-03-15,city.mumbai,rs 1 lakh compensation sans inquiry in farmer suicide cases; announces maharashtra government,1
+297,farmer_distress,all,2644,2008-04-05,india,loan waiver scheme to be implemented by june 30: sonia,1
+298,farmer_distress,all,2644,2017-10-03,city.jaipur,rajasthan cong to launch 'kisan nyaya padyatra' for blanket farm loan waiver today,1
+299,farmer_distress,all,2644,2011-12-08,india,farmers protests hits trains,1
+300,farmer_distress,all,2644,2020-06-29,city.chandigarh,cong lies exposed; msp regime to stay,1
+301,farmer_distress,all,2644,2012-11-23,times-view,given precarious state of up's finances; farm loan waiver makes little sense,1
+302,farmer_distress,all,2644,2015-12-18,city.nagpur,oppn knocks at guv door for loan waiver,1
+303,farmer_distress,all,2644,2019-02-03,city.bhopal,five-member team begins probe in farm loan 'scam',1
+304,farmer_distress,all,2644,2011-12-26,city.hyderabad,sjp to stage dharna for msp to turmeric,1
+305,farmer_distress,all,2644,2015-09-30,city.trichy,farmers' protests; road blocks bring delta districts to a halt,1
+306,farmer_distress,all,2644,2014-02-14,business.india-business,assocham study suggests annual crop losses worth rs 50;000 crore due to pests in india,1
+307,farmer_distress,all,2644,2018-07-05,india,swaminathan: msp still below recommendation,1
+308,farmer_distress,all,2644,2015-07-23,city.chandigarh,farmers protest against bank over loan cut,1
+309,farmer_distress,all,2644,2018-07-06,city.bengaluru,government to write off farm loans with rs 2 lakh ceiling,1
+310,farmer_distress,all,2644,2020-01-08,city.ahmedabad,farm distress hits tractor sales,1
+311,farmer_distress,all,2644,2009-05-20,india,congress mps say loan waiver was a winner,1
+312,farmer_distress,all,2644,2013-03-07,india,pm assures tough action on farm loan waiver irregularities,1
+313,farmer_distress,all,2644,2018-12-06,city.trichy,farmers criticize govt for shifting onus on loan waiver,1
+314,farmer_distress,all,2644,2018-08-06,city.jaipur,debt-ridden farmer commits suicide in rajasthan,1
+315,farmer_distress,all,2644,2001-11-21,city.bengaluru,farmers protest against kptc's lapses,0
+316,farmer_distress,all,2644,2017-11-21,city.madurai,traffic held up for 6 hrs on madurai-trichy nh after farmers protest demanding water,1
+317,farmer_distress,all,2644,2015-04-04,city.hyderabad,ap sets up spl cell to look into loan waiver,1
+318,farmer_distress,all,2644,2017-06-05,city.bhopal,farmers agitation reach bhopal; 1400 litres of milk spilled on khajuri road,1
+319,farmer_distress,all,2644,2010-08-30,india,'peepli shouldn't have focused on farmer suicides',1
+320,farmer_distress,all,2644,2017-05-22,city.amritsar,waiting suggestions on farm loan waiver; another farmer commits suicide,1
+321,farmer_distress,all,2644,2018-09-10,city.chandigarh,farmers' suicides: let's show them there are other choices,1
+322,farmer_distress,all,2644,2002-04-05,city.chandigarh,punjab in favour of msp policy,1
+323,farmer_distress,all,2644,2019-04-16,elections.lok-sabha-elections-2019.madhya-pradesh.news,congress has failed to fulfil promises on farm loan waiver; jobs,1
+324,farmer_distress,all,2644,2018-11-25,city.chandigarh,agri labourers union demands welfare schemes; loan waiver,1
+325,farmer_distress,all,2644,2011-02-27,city.surat,farmers protest against power cos,0
+326,farmer_distress,all,2644,2019-03-11,city.kanpur,cong doing politics over farm loan waiver: min,1
+327,farmer_distress,all,2644,2016-10-30,city.mumbai,vidarbha still tops farmer suicides in maharashtra,1
+328,farmer_distress,all,2644,2009-03-07,city.goa,merces ryots demand compensation for crop damage,1
+329,farmer_distress,all,2644,2006-09-24,india,un report slams india for farmer suicides,1
+330,farmer_distress,all,2644,2008-09-18,top-stories,western quell msp; enter quarter-finals,0
+331,farmer_distress,all,2644,2017-05-29,city.visakhapatnam,mahanadu rakes up farmers' suicides in telangana,1
+332,farmer_distress,all,2644,2020-03-19,city.hyderabad,give crop loan waiver in one go: congress,1
+333,farmer_distress,all,2644,2010-08-24,india,congress flirts with farmer protests but fears backlash,1
+334,farmer_distress,all,2644,2003-09-30,city.chandigarh,farmers protest against anti-farmer policies of govt,1
+335,farmer_distress,all,2644,2010-12-15,city.hyderabad,crop loss claims lives of 8 farmers,1
+336,farmer_distress,all,2644,2013-04-20,city.lucknow,farmers protest to get back their land,0
+337,farmer_distress,all,2644,2018-07-22,city.bareilly,msp rise will help us only if action is taken against middlemen; corrupt officials: farmers,1
+338,farmer_distress,all,2644,2018-11-01,city.rajkot,27 market yards to go on strike over msp,1
+339,farmer_distress,all,2644,2005-02-07,city.thiruvananthapuram,farmers commit suicide due to crop failure,1
+340,farmer_distress,all,2644,2014-07-24,city.hyderabad,jagan calls for 3-day protest against loan waiver,1
+341,farmer_distress,all,2644,2018-09-12,business.india-business,cabinet nod likely for new mechanism for msp; focus to be on all 23 crops under msp,1
+342,farmer_distress,all,2644,2015-08-31,india,failed suicide bid mounts woes of debt-ridden farmer,1
+343,farmer_distress,all,2644,2013-09-07,city.nagpur,maharashtra hikes compensation for crop damage by wild animals,1
+344,farmer_distress,all,2644,2013-02-14,city.jaipur,bjp alleges scam in farm loan; ambulance service,1
+345,farmer_distress,all,2644,2019-10-31,city.hyderabad,60kg issue: farmers protest as hamalis refuse to budge,1
+346,farmer_distress,all,2644,2016-07-15,city.rajkot,farmer ends life fearing crop failure,1
+347,farmer_distress,all,2644,2018-06-22,city.pune,giving loan waiver to farmers not a permanent solution; says venkaiah naidu,1
+348,farmer_distress,all,2644,2018-12-28,city.chandigarh,hooda: farm loan waiver within 6 hours of congress win,1
+349,farmer_distress,all,2644,2004-06-10,city.chandigarh,cm sends msp wish-list to centre,1
+350,farmer_distress,all,2644,2014-10-09,city.hyderabad,loan waiver: over 40% farmers have multiple accounts,1

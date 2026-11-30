@@ -109,12 +109,45 @@ def _peer_ratio(ct, rate_col, rng, require_supp, n_boot):
 
 
 def _label_points(ax, xs, ys, labels, hi=None):
-    offs = [(5, 5), (5, -11), (-5, 7), (-5, -12)]
-    for i, (x, y, t) in enumerate(zip(xs, ys, labels)):
-        dx, dy = offs[i % 4]
-        ax.annotate(t, (x, y), xytext=(dx, dy), textcoords="offset points", fontsize=7,
-                    ha="left" if dx > 0 else "right",
-                    color="crimson" if t == hi else "black", fontweight="bold" if t == hi else None)
+    """Greedy label placement: try offsets at growing distances and keep the first that overlaps no earlier label or marker.
+    Labels placed far from their point get a thin leader line."""
+    fig = ax.figure
+    fig.canvas.draw()
+    rend = fig.canvas.get_renderer()
+    xs, ys, labels = list(xs), list(ys), list(labels)
+    pts = ax.transData.transform(np.column_stack([xs, ys]))
+    boxes = [(px - 6, py - 6, px + 6, py + 6) for px, py in pts]          # marker footprints (pixels)
+
+    def overlap(b, c):
+        w = min(b[2], c[2]) - max(b[0], c[0])
+        h = min(b[3], c[3]) - max(b[1], c[1])
+        return max(w, 0) * max(h, 0)
+
+    cands = [(7, 6), (7, -13), (-7, 6), (-7, -13)]
+    for r in (18, 30, 44, 60):
+        for ang in range(0, 360, 30):
+            cands.append((r * np.cos(np.radians(ang)), r * np.sin(np.radians(ang))))
+    order = sorted(range(len(xs)), key=lambda i: (-ys[i], xs[i]))
+    for i in order:
+        best = None                                  # (annotation, box, cost)
+        for dx, dy in cands:
+            far = abs(dx) > 20 or abs(dy) > 20
+            a = ax.annotate(labels[i], (xs[i], ys[i]), xytext=(dx, dy), textcoords="offset points", fontsize=7,
+                            ha="left" if dx > 3 else ("right" if dx < -3 else "center"), va="center" if far else "baseline",
+                            color="crimson" if labels[i] == hi else "black", fontweight="bold" if labels[i] == hi else None,
+                            arrowprops=dict(arrowstyle="-", color="gray", lw=0.5) if far else None)
+            bb = a.get_window_extent(rend)
+            box = (bb.x0, bb.y0, bb.x1, bb.y1)
+            cost = sum(overlap(box, c) for c in boxes)
+            if best is None or cost < best[2]:
+                if best is not None:
+                    best[0].remove()
+                best = (a, box, cost)
+            else:
+                a.remove()
+            if cost == 0:
+                break
+        boxes.append(best[1])
 
 
 def main(proc_dir=None, out_dir=None, aqi_path=None, n_boot=500):
@@ -294,6 +327,33 @@ def main(proc_dir=None, out_dir=None, aqi_path=None, n_boot=500):
 
     ctf["flag"] = ctf.apply(flag, axis=1)
     res["high_aqi_cutoff"] = hi_cut
+
+    # ---------- sensitivity to the pollution tag definition ----------
+    tag_sens = {}
+    for variant in ["air_pollution_strict", "pollution_broad"]:
+        if variant not in dc.columns:
+            continue
+        dv = av[["aqi_city", "date", "AQI"]].merge(
+            dc[["aqi_city", "date", "n_total", variant]].rename(columns={"n_total": "A_tot", variant: "A_pol"}),
+            on=["aqi_city", "date"], how="left")
+        dv[["A_tot", "A_pol"]] = dv[["A_tot", "A_pol"]].fillna(0)
+        dv["year"] = dv["date"].dt.year
+        cyv = (dv.groupby(["aqi_city", "year"])
+               .agg(n_days=("AQI", "size"), mean_aqi=("AQI", "mean"), A_tot=("A_tot", "sum"), A_pol=("A_pol", "sum")).reset_index())
+        cyv = cyv[(cyv["n_days"] >= np.where(cyv["year"] == 2020, 90, 150)) & ~cyv["aqi_city"].isin(susp) & cyv["aqi_city"].isin(has_supp)]
+        ctv = cyv.groupby("aqi_city").agg(mean_aqi=("mean_aqi", "mean"), A_tot=("A_tot", "sum"), A_pol=("A_pol", "sum")).reset_index()
+        ctv = ctv[ctv["A_tot"] > 0].copy()
+        ctv["shareA"] = 1000 * ctv["A_pol"] / ctv["A_tot"]
+        entry = {"cross_city_A": _corr(ctv, "mean_aqi", "shareA")}
+        try:
+            rv_ = _city_model(cyv, "A_pol", "A_tot", exclude=DELHI)
+            dlv = cyv[(cyv["aqi_city"] == DELHI) & (cyv["A_tot"] > 0)]
+            prv = _predict(rv_, dlv, "A_tot").sum()
+            entry["delhi_ratio_actual_over_predicted"] = float(dlv["A_pol"].sum() / prv) if prv > 0 else None
+        except Exception as e:
+            entry["error"] = str(e)
+        tag_sens[variant] = entry
+    res["tag_sensitivity"] = tag_sens
 
     # ---------- daily panel ----------
     mf = P.build_model_frame(proc, aqi_path)

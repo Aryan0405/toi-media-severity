@@ -86,6 +86,7 @@ def make_project(root, seed=0):
                                   "cricket": col == "cricket", "bollywood": col == "bollywood"}))
     df = pd.concat(recs, ignore_index=True)
     df["air_pollution_strict"] = df["air_pollution"]
+    df["pollution_broad"] = df["air_pollution"]
     for c in ["water_crisis", "water_broad", "farmer_distress", "farmer_broad"]:
         df[c] = rng.random(len(df)) < 0.003
     df["ym"] = df["date"].dt.to_period("M").dt.start_time

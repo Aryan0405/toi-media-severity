@@ -37,6 +37,15 @@ def join_and(items):
     return items[0] if len(items) == 1 else (", ".join(items[:-1]) + " and " + items[-1] if items else "")
 
 
+def spct(x, d=1):
+    return "n/a" if x is None else f"{x * 100:+.{d}f}%"
+
+
+def cap1(items):
+    items = list(items)
+    return [items[0]] + [x.lower() for x in items[1:]] if items else []
+
+
 def fp(p):
     return "n/a" if p is None else ("< 0.001" if p < 0.001 else f"= {p:.3f}")
 
@@ -97,11 +106,17 @@ def build(results_path=None):
     cap_pre = round(sum(v["mean_per_day"] for v in pre) / len(pre), -1) if pre else None
     cap_post = round(sum(v["mean_per_day"] for v in post_) / len(post_), -1) if post_ else None
     ent = {t: trend_verdict(tr.get(t, {})) for t in ["cricket", "bollywood"]}
+    el_ok_ = el.get("beta") is not None and (el["beta"] - 1.96 * el["se"]) > 0
     cc_ok = cc.get("spearman_rho") is not None and cc["spearman_rho"] > 0.3 and (cc.get("spearman_p") or 1) < 0.05
     exA_ci = exA.get("ratio_ci95_bootstrap") or [None, None]
     exA_state = ("none" if exA.get("ratio_actual_over_predicted") is None else
                  "above" if (exA_ci[0] is not None and exA_ci[0] > 1) else
                  "uncertain_above" if exA["ratio_actual_over_predicted"] > 1 else "not_above")
+    exB_ci = exB.get("ratio_ci95_bootstrap") or [None, None]
+    exB_above = exB_ci[0] is not None and exB_ci[0] > 1
+    sur_names = [x["aqi_city"] for x in flags if str(x.get("flag", "")).startswith("coverage surplus")]
+    sil_names = [x["aqi_city"] for x in flags if str(x.get("flag", "")).startswith("near-silence")]
+    fl = g(q1, "share_per1000_first_last", default={})
     gur_ratio = (gur["gurugram_per1000"] / gur["delhi_per1000"]) if gur and gur.get("delhi_per1000") else None
     gur_similar = gur_ratio is not None and gur_ratio >= 0.8
     displaced = [LABEL[t].lower() for t in ["cricket", "bollywood", "air_pollution", "water_crisis", "farmer_distress"]
@@ -120,31 +135,46 @@ def build(results_path=None):
         "(air pollution, water crisis, farmer distress) track how bad things are, and are some cities and issues systematically neglected?\n")
 
     add("## TL;DR\n")
-    s = []
     ent_txt = ("cricket and Bollywood shares showed no detectable trend" if all(v == "no detectable trend" for v in ent.values())
                else f"cricket: {ent['cricket']}; Bollywood: {ent['bollywood']}")
+    tl = []
     if rising:
-        s.append(f"In the archive's stable window ({win[0]}-{win[1]}), the share of headlines on {' and '.join(x.lower() for x in rising)} rose clearly, while {ent_txt}")
+        t_ = f"**Trends.** In the archive's stable window ({win[0]}-{win[1]}) the share of headlines on {join_and(x.lower() for x in rising)} rose clearly, while {ent_txt}."
+        if "air_pollution" in [k for k, v in tr.items() if trend_verdict(v) == "clear rise"] and fl.get("air_pollution"):
+            a_ = fl["air_pollution"]
+            t_ += f" Air pollution went from {f(a_['first'], 1)} to {f(a_['last'], 1)} headlines per 1,000 ({a_['first_year']} to {a_['last_year']})."
+        tl.append(t_)
     else:
-        s.append(f"In the archive's stable window ({win[0]}-{win[1]}), no problem topic shows a clear rise in share ({ent_txt})")
+        tl.append(f"**Trends.** In the archive's stable window ({win[0]}-{win[1]}) no problem topic shows a clear rise in share ({ent_txt}).")
     if cc.get("spearman_rho") is not None:
-        s.append(f"across {cc['n']} cities, air-pollution coverage {'rises with' if cc_ok else 'is not clearly related to'} measured AQI (Spearman rho = {f(cc['spearman_rho'])})")
+        t_ = f"**Tracking severity.** Across {cc['n']} cities, air-pollution coverage {'rises with' if cc_ok else 'is not clearly related to'} measured AQI (Spearman rho = {f(cc['spearman_rho'])})"
+        if el.get("beta") is not None:
+            t_ += f"; within cities, day-to-day coverage {'rises with' if el_ok_ else 'is not clearly related to'} AQI"
+        tl.append(t_ + ".")
     if exA_state != "none":
         verb = {"above": "clearly above expectation", "uncertain_above": "above expectation, although the interval includes no difference",
                 "not_above": "not above expectation"}[exA_state]
-        txt = f"Delhi gets {f(exA['ratio_actual_over_predicted'], 1)}x the coverage the other cities' pattern predicts ({verb}; 95% CI {ci(exA_ci[0], exA_ci[1], 1)})"
-        if gur_similar:
-            txt += ", and its neighbour Gurugram gets about as much, so the gap looks regional rather than Delhi-only"
-        s.append(txt)
+        t_ = f"**Delhi.** On the city-desk measure Delhi gets {f(exA['ratio_actual_over_predicted'], 1)}x the pollution coverage the other cities' pattern predicts ({verb}; 95% CI {ci(exA_ci[0], exA_ci[1], 1)})"
+        if exA_state in ("above", "uncertain_above") and exB.get("ratio_actual_over_predicted") is not None and not exB_above:
+            t_ += f"; on the mention-based measure the gap is not distinguishable from zero ({f(exB['ratio_actual_over_predicted'], 1)}x, CI {ci(exB_ci[0], exB_ci[1], 1)})"
+        if "Gurugram" in sur_names:
+            t_ += ", and its neighbour Gurugram is also above expectation, so the gap looks regional rather than Delhi-only"
+        elif gur_similar:
+            t_ += ", and its neighbour Gurugram gets about as much per desk headline"
+        tl.append(t_ + ".")
+    if sil_names:
+        tl.append(f"**Neglect.** {join_and(sil_names)} have high AQI but almost no TOI headlines naming them (no city desk; coverage may appear under district names).")
     if cov.get("share_per1000_mean_mar_jun") is not None:
-        s.append(f"COVID took {f(cov['share_per1000_mean_mar_jun'] / 10, 0)}% of headlines in March-June 2020" +
-                 (f", with clear drops in {join_and(displaced)}" if displaced else ", without a clearly detectable drop in the tracked topics"))
-    add("; ".join(s) + ". Important caveat: the headline archive is a fixed-size daily sample, so all shares are relative (see below).\n")
+        tl.append(f"**COVID.** COVID took {f(cov['share_per1000_mean_mar_jun'] / 10, 0)}% of headlines in March-June 2020" +
+                  (f", with clear drops in {join_and(displaced)}" if displaced else ", without a clearly detectable drop in the tracked topics") + ".")
+    for t_ in tl:
+        add(f"- {t_}")
+    add("\n**Important caveat:** the headline archive is a fixed-size daily sample, so all shares are relative (see below).\n")
 
     add("## Read this first: the archive is not a consistent sample\n")
     cap_txt = (f"From {win[0]} the archive sits at a hard cap of about {cap_pre:.0f} headlines a day" +
                (f", and from 2019 at about {cap_post:.0f}" if cap_post and abs(cap_post - cap_pre) > 0.1 * cap_pre else "")) if cap_pre else "Volume per day is not constant"
-    add(f"Headlines per day in the dataset vary by year. " + ("Early years have few and erratic headlines; " if thin else "") + cap_txt + ". "
+    add(f"Headlines per day in the dataset vary by year. " + ("Early years have few and erratic headlines. " if thin else "") + cap_txt + ". "
         "Trends before the stable window mostly reflect how the dataset was assembled (for example, categories appearing in the feed), "
         "so **the main analysis uses only the stable window**, and earlier years are shown greyed out.\n")
     if vol:
@@ -157,16 +187,18 @@ def build(results_path=None):
 
     add("## Headline findings\n")
     falling = [LABEL[t] for t in ["air_pollution", "water_crisis", "farmer_distress"] if trend_verdict(tr.get(t, {})) == "clear fall"]
-    h1 = (f"{' and '.join(rising)} took a growing share of headlines ({win[0]}-{win[1]})" if rising else
+    h1 = (f"{' and '.join(cap1(rising))} took a growing share of headlines ({win[0]}-{win[1]})" if rising else
           f"No problem topic shows a clear rise in headline share ({win[0]}-{win[1]})")
     if falling:
-        h1 += f"; {' and '.join(falling)} fell"
+        h1 += f"; {' and '.join(cap1(falling))} fell"
     add(f"### 1. {h1}\n")
-    add("| Topic | Change per year | 95% CI | Implied change over the window | Verdict |\n|---|---|---|---|---|")
+    add("| Topic | Change per year | 95% CI | Share per 1,000 headlines, first to last year | Verdict |\n|---|---|---|---|---|")
     for t in ["air_pollution", "water_crisis", "farmer_distress", "cricket", "bollywood"]:
         x = tr.get(t, {})
         if "irr_per_year" in x:
-            add(f"| {LABEL[t]} | {pct(x['irr_per_year'] - 1, 1)} | {pct(x['irr_lo95'] - 1, 1)} to {pct(x['irr_hi95'] - 1, 1)} | x{f(x['implied_change_over_window'], 1)} | {trend_verdict(x)} |")
+            fl_ = fl.get(t, {})
+            share_txt = f"{f(fl_.get('first'), 2)} to {f(fl_.get('last'), 2)}" if fl_ else "n/a"
+            add(f"| {LABEL[t]} | {spct(x['irr_per_year'] - 1)} | {spct(x['irr_lo95'] - 1)} to {spct(x['irr_hi95'] - 1)} | {share_txt} | {trend_verdict(x)} |")
     add("")
     add("Poisson model on monthly counts with total-headline exposure, month-of-year effects, and standard errors clustered by year (few clusters, so intervals are approximate).\n")
     rob = []
@@ -189,7 +221,9 @@ def build(results_path=None):
                    f" (raw {f(r0)} to {f(r1)} per 1,000; adjusted {f(a0)} to {f(a1)})")
     rv = g(q1, "trend_robustness_tag_variants", default={})
     if rv.get("air_pollution_strict", {}).get("irr_per_year"):
-        rob.append(f"a stricter air-pollution tag (excluding the bare word 'pollution') gives {pct(rv['air_pollution_strict']['irr_per_year'] - 1, 1)}/yr")
+        rob.append(f"explicit-air-terms-only gives {pct(rv['air_pollution_strict']['irr_per_year'] - 1, 1)}/yr")
+    if rv.get("pollution_broad", {}).get("irr_per_year"):
+        rob.append(f"the broad tag (any 'pollution', including water and industrial) gives {pct(rv['pollution_broad']['irr_per_year'] - 1, 1)}/yr")
     if rob:
         add("Robustness: " + "; ".join(rob) + ".\n")
     add("![trends](outputs/figures/fig_q1_trends_monthly.png)\n")
@@ -198,7 +232,7 @@ def build(results_path=None):
     if pm:
         add("Coverage is episodic. The busiest months by topic (sample headlines for each are in `outputs/tables/q1_peak_months.csv`): " +
             "; ".join(f"{LABEL[t].lower()} " + ", ".join(x["month"] for x in pm if x["topic"] == t) for t in ["air_pollution", "water_crisis", "farmer_distress"]) +
-            ". The sample headlines stored for each peak month link them to named episodes (Delhi smog seasons, drought relief, Chennai's 2019 water crisis, farm-loan waivers; this wording was checked against the sample headlines of the real run). This repo has no severity benchmark for water or farmer distress, so it can show *trends and bursts* for them, not whether they track severity.\n")
+            ". Reading the sample headlines stored for each peak month links them to named episodes (Delhi smog seasons and odd-even, drought relief, Chennai's 2019 water crisis, farm-loan waivers and farmer protests). This repo has no severity benchmark for water or farmer distress, so it can show *trends and bursts* for them, not whether they track severity.\n")
 
     el_ok = el.get("beta") is not None and (el["beta"] - 1.96 * el["se"]) > 0
     if cc_ok and el_ok:
@@ -219,6 +253,16 @@ def build(results_path=None):
     if susp:
         sens = g(q2, "cross_city_sensitivity_incl_suspect", "A_all", default={})
         pts.append(f"{', '.join(susp)} is excluded from these results because its AQI series is implausible (many values above the index maximum of 500); including it lowers the cross-city rho to {f(sens.get('spearman_rho'))}.")
+    ts = g(q2, "tag_sensitivity", default={})
+    if ts:
+        bits = []
+        for k_, lab in [("air_pollution_strict", "explicit-air-terms-only tag"), ("pollution_broad", "broad tag (any 'pollution')")]:
+            e_ = ts.get(k_, {})
+            rho_ = g(e_, "cross_city_A", "spearman_rho")
+            if rho_ is not None:
+                bits.append(f"{lab}: rho = {f(rho_)}, Delhi observed/expected = {f(e_.get('delhi_ratio_actual_over_predicted'), 1)}x")
+        if bits:
+            pts.append("Sensitivity to the pollution tag definition (city-desk measure): " + "; ".join(bits) + ".")
     for p_ in pts:
         add(f"- {p_}")
     add("\n![scatter](outputs/figures/fig_q2_scatter_city.png)\n")
@@ -229,8 +273,13 @@ def build(results_path=None):
           "uncertain_above": "Delhi gets more pollution coverage than its AQI predicts, but the size of the gap is uncertain",
           "not_above": "Delhi's pollution coverage is in line with its AQI",
           "none": "Delhi comparison not available"}[exA_state]
-    if gur_similar:
-        h3 += ", and so does its neighbour Gurugram"
+    if exA_state in ("above", "uncertain_above") and exB.get("ratio_actual_over_predicted") is not None and not exB_above:
+        h3 += (" on the city-desk measure, but not on the mention-based measure" if exA_state == "above" else
+               " on the city-desk measure; on the mention-based measure the gap is not distinguishable from zero")
+    if "Gurugram" in sur_names:
+        h3 += "; its neighbour Gurugram is also above expectation"
+    elif gur_similar:
+        h3 += "; Gurugram's coverage is similar to Delhi's"
     if sil_:
         h3 += "; some polluted places are almost never named"
     add(f"### 3. {h3}\n")
@@ -284,6 +333,17 @@ def build(results_path=None):
     if d_ and d_.get("ratio_actual_over_expected") is not None:
         pts.append(f"Delhi pollution coverage in March-June 2020 was {f(d_['ratio_actual_over_expected'])}x what the pre-COVID relationship with AQI predicts from actual (lockdown-lowered) AQI "
                    f"(Poisson interval {ci(*(d_.get('ratio_ci95_poisson_actual_only') or [None, None]))}). A ratio near 1 means coverage followed reality rather than being crowded out.")
+    zs = g(q3, "zscores", default=[])
+    if zs:
+        fl_z = [z for z in zs if z.get("flag") != "within"]
+        pts.append(("Against the 2015-2019 history for the same month, unusual shares (|z| > 2): " +
+                    ", ".join(f"{LABEL.get(z['topic'], z['topic']).lower()} in month {z['month']} (z = {f(z['z'], 1)})" for z in fl_z) +
+                    ". These z-scores rest on only five prior values, so treat them as rough flags.") if fl_z else
+                   "All tracked topics were within normal variation (|z| < 2) in March-June 2020 against the 2015-2019 history for the same month.")
+    wz = [z for z in zs if z.get("topic") == "water_crisis"]
+    if "water_crisis" in [t for t, d_ in disp.items() if d_["verdict"].startswith("displaced")] and wz and all(z["flag"] == "within" for z in wz) \
+            and any(str(x["month"]).startswith("2019") for x in pm if x["topic"] == "water_crisis"):
+        pts.append("The water-crisis drop is measured against 2019, which contained a major water-crisis episode (a high baseline); against the 2015-2019 same-month history the 2020 level was within normal variation.")
     for p_ in pts:
         add(f"- {p_}")
     add(f"- Total headlines per day were {more_fewer(nt.get('ratio_per_day')) if nt and abs(1 - nt.get('ratio_per_day', 1)) >= 0.1 else 'essentially unchanged'} against 2019 "
@@ -293,14 +353,28 @@ def build(results_path=None):
 
     add("## Method\n")
     add("- **Data:** TOI headlines (Harvard Dataverse, doi 10.7910/DVN/DPQMQH; columns publish_date, headline_category, headline_text) and CPCB city-day AQI (Kaggle copy, `city_day.csv`).\n"
-        "- **Topic tags:** keyword/regex rules in `src/tagging.py` with positive and negative unit tests; COVID words that also meant other things before 2020 (lockdown, quarantine, pandemic) are date-gated. Looser and stricter variants are reported as robustness checks.\n"
+        "- **Topic tags:** keyword/regex rules in `src/tagging.py` with positive and negative unit tests. *Air pollution* = explicit air terms (air quality, AQI, smog, PM2.5, stubble burning, ...) or the word pollution/pollutants together with an air-context word (air, breath, vehicle, emissions, dust, firecrackers, ...), excluding water, river, noise and similar contexts; the rule uses no city names, so it cannot build in a Delhi effect. A headline audit showed the first version (any 'pollution') was too loose, so it is kept as `pollution_broad`, an explicit-terms-only `air_pollution_strict` is also kept, and trends and city results are reported under all three. COVID words that also meant other things before 2020 (lockdown, quarantine, pandemic) are date-gated.\n"
         "- **Severity:** AQI capped at 500; city-years need 150 valid days (90 for 2020). Cities with more than 5% of days above 500 before capping are excluded.\n"
         "- **Attention:** (A) pollution headlines in a city's own TOI supplement per 1,000 supplement headlines; (B) pollution headlines naming the city per 1,000 headlines naming it. Both are counted only on days with valid AQI.\n"
         "- **Models:** Poisson regressions with exposure offsets implemented in plain numpy (`src/poisson.py`), cluster-robust standard errors, city-level bootstraps. COVID displacement uses day-level bootstraps against the same window in 2019 and a month-by-month z-score against 2015-2019.\n")
 
+    tg = R.get("tagging", {})
+    prec = ""
+    if tg.get("n_labelled"):
+        bits = []
+        a_ = tg.get("air_pollution_main_tag")
+        if a_:
+            bits.append(f"air-pollution main tag {pct(a_['precision'])} (95% CI {pct(a_['ci95'][0])} to {pct(a_['ci95'][1])})")
+        for t_, lab_ in [("water_crisis", "water-crisis tag"), ("farmer_distress", "farmer-distress tag")]:
+            if tg.get(t_):
+                bits.append(f"{lab_} {pct(tg[t_]['precision'])} (95% CI {pct(tg[t_]['ci95'][0])} to {pct(tg[t_]['ci95'][1])})")
+        rc_ = g(tg, "air_pollution_recall_within_pollution_word_pool", "recall")
+        prec = (f" Precision from {tg['n_labelled']} hand-labelled headlines (annotator: {tg.get('annotator', 'not stated')}): " + "; ".join(bits) + "." +
+                (f" Roughly {pct(rc_)} of the air-pollution headlines that contain pollution words are captured by the main tag (point estimate)." if rc_ else "") +
+                " One annotator is not an independent check; re-labelling a subset by a second person is recommended.")
     add("## Limitations\n")
     add("- **The archive is a fixed-size daily sample with regime changes** (see above). Shares are relative, pre-2011 trends are not comparable, and how the daily sample was chosen is unknown.\n"
-        "- **Keyword tagging** misses and mislabels headlines. Spot checks of peak-month samples looked on-topic for most headlines but not all; this is not a fully human-coded precision/recall estimate.\n"
+        "- **Keyword tagging** misses and mislabels headlines. A first audit found the original air-pollution rule too loose, so it was tightened (the original is a robustness check)." + (prec if prec else " There is no complete human-labelled precision/recall estimate yet (`python -m src.tag_audit make` creates a sample to label).") + "\n"
         "- **Headlines are not articles:** no information on prominence, depth or page placement; one English-language, urban-skewed outlet.\n"
         "- **AQI data:** monitor-based, unbalanced across cities (many start in 2018 or later), gappy, capped at 500, and an index rather than a health outcome. The Kaggle copy passed internal sanity checks but was not verified against CPCB." + (f" {', '.join(susp)} has an implausible series and is excluded." if susp else "") + "\n"
         "- **Small samples:** about 20 cities and few years per city. Cluster-robust intervals with few clusters are approximate. Many results are indicative, not conclusive.\n"

@@ -18,11 +18,15 @@ log = logging.getLogger(__name__)
 
 def run(proc_dir=None):
     proc = Path(proc_dir) if proc_dir else DATA_PROCESSED
-    cols = ["date", "city_slug", "text_lc", "air_pollution", "air_pollution_strict"]
-    df = pd.read_parquet(proc / "headlines_tagged.parquet", columns=cols)
+    variants = ["air_pollution", "air_pollution_strict", "pollution_broad"]
+    try:
+        df = pd.read_parquet(proc / "headlines_tagged.parquet", columns=["date", "city_slug", "text_lc"] + variants)
+    except Exception:                       # older tagged file without pollution_broad
+        variants = ["air_pollution", "air_pollution_strict"]
+        df = pd.read_parquet(proc / "headlines_tagged.parquet", columns=["date", "city_slug", "text_lc"] + variants)
     df["date"] = pd.to_datetime(df["date"])
-    df["air_pollution"] = df["air_pollution"].astype(bool)
-    df["air_pollution_strict"] = df["air_pollution_strict"].astype(bool)
+    for v in variants:
+        df[v] = df[v].astype(bool)
 
     # ---- supplement-based counts (Measure A) ----
     actual = sorted(df["city_slug"].dropna().astype(str).unique())
@@ -34,14 +38,11 @@ def run(proc_dir=None):
                            "and CITY_ALIASES in src/config.py")
     sup = df[df["city_slug"].isin(list(slug_to_city))].copy()
     sup["aqi_city"] = sup["city_slug"].map(slug_to_city)
-    daily = (sup.groupby(["date", "aqi_city"])
-             .agg(n_total=("aqi_city", "size"), air_pollution=("air_pollution", "sum"),
-                  air_pollution_strict=("air_pollution_strict", "sum")).reset_index())
+    agg_spec = {v: (v, "sum") for v in variants}
+    daily = sup.groupby(["date", "aqi_city"]).agg(n_total=("aqi_city", "size"), **agg_spec).reset_index()
     daily.to_parquet(proc / "agg_daily_city.parquet", index=False)
     sup["ym"] = sup["date"].dt.to_period("M").dt.start_time
-    monthly = (sup.groupby(["ym", "aqi_city"])
-               .agg(n_total=("aqi_city", "size"), air_pollution=("air_pollution", "sum"),
-                    air_pollution_strict=("air_pollution_strict", "sum")).reset_index())
+    monthly = sup.groupby(["ym", "aqi_city"]).agg(n_total=("aqi_city", "size"), **agg_spec).reset_index()
     monthly.to_parquet(proc / "agg_monthly_city.parquet", index=False)
 
     # ---- mention-based counts (Measure B) ----

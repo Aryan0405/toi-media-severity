@@ -6,7 +6,7 @@ from pathlib import Path
 from synth import make_project
 import runpy, shutil, sys
 from unittest.mock import MagicMock
-from src import aggregate, aggregate_city, q1_trends, q2_city, q3_covid, export_app_data, make_readme
+from src import aggregate, aggregate_city, q1_trends, q2_city, q3_covid, export_app_data, make_readme, tag_audit
 
 
 def _strict_json(p):
@@ -99,12 +99,62 @@ def test_export_readme_and_app(tmp_path, monkeypatch):
     for name in ["results.json", "agg_monthly.parquet", "q2_neglected_cities.csv", "headline_sample.parquet"]:
         assert (app_dir / name).exists(), name
 
+    tag_audit.make_samples(proc_dir=proc, out_dir=out, n_air=5, n_other=5)
+    import pandas as pd
+    pa = pd.read_csv(out / "tables" / "precision_audit.csv")
+    pa["label"] = 1
+    pa.to_csv(out / "tables" / "precision_audit.csv", index=False)
+    tag_audit.score(out_dir=out, annotator="unit-test annotator")
     make_readme.main(results_path=out / "results.json", readme_path=tmp_path / "README.md")
     text = (tmp_path / "README.md").read_text(encoding="utf-8")
     assert "TL;DR" in text and "Limitations" in text
+    assert "unit-test annotator" in text            # annotator disclosure reaches the README
+    assert "**Trends.**" in text
     for bad in ["None", "nan", "inf%"]:
         assert bad not in text, f"README contains {bad!r}"
 
     shutil.copy(Path(__file__).resolve().parent.parent / "app.py", tmp_path / "app.py")
     monkeypatch.setitem(sys.modules, "streamlit", _fake_streamlit())
     runpy.run_path(str(tmp_path / "app.py"), run_name="__main__")
+
+
+def test_tag_audit_and_sensitivity(tmp_path):
+    import pandas as pd
+    df = make_project(tmp_path)
+    proc, out = tmp_path / "data" / "processed", tmp_path / "outputs"
+    aqi = tmp_path / "data" / "raw" / "city_day.csv"
+    aggregate.aggregate(df, proc)
+    aggregate_city.run(proc)
+    path = tag_audit.make_samples(proc_dir=proc, out_dir=out, n_air=10, n_other=10)
+    d = pd.read_csv(path)
+    assert {"topic", "stratum", "headline", "label"} <= set(d.columns) and len(d) > 10
+    d["label"] = 1
+    d.to_csv(path, index=False)
+    r = tag_audit.score(out_dir=out)
+    assert r["n_labelled"] == len(d)
+    q2 = q2_city.main(proc_dir=proc, out_dir=out, aqi_path=aqi, n_boot=20)
+    assert "air_pollution_strict" in q2["tag_sensitivity"] and "pollution_broad" in q2["tag_sensitivity"]
+    q1 = q1_trends.main(proc_dir=proc, out_dir=out)
+    assert "pollution_broad" in q1["trend_robustness_tag_variants"]
+
+
+def test_import_labels_checks_alignment(tmp_path):
+    import pandas as pd
+    import pytest
+    df = make_project(tmp_path)
+    proc, out = tmp_path / "data" / "processed", tmp_path / "outputs"
+    aggregate.aggregate(df, proc)
+    path = tag_audit.make_samples(proc_dir=proc, out_dir=out, n_air=5, n_other=5)
+    d = pd.read_csv(path)
+    good = pd.DataFrame({"id": d["id"], "label": 1, "check": ""})
+    good.loc[0, "check"] = str(d.loc[0, "headline"])[:12]
+    lp = tmp_path / "labels.csv"
+    good.to_csv(lp, index=False)
+    tag_audit.import_labels(lp, out_dir=out)
+    r = tag_audit.score(out_dir=out, annotator="unit test")
+    assert r["annotator"] == "unit test" and r["n_labelled"] == len(d)
+    bad = good.copy()
+    bad.loc[0, "check"] = "this text is not in the headline"
+    bad.to_csv(lp, index=False)
+    with pytest.raises(ValueError):
+        tag_audit.import_labels(lp, out_dir=out)
